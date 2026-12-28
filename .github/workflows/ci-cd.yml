@@ -50,7 +50,7 @@ jobs:
             curl -fsS "http://localhost:3000/$lang" -o "$RUNNER_TEMP/$lang.html"
             grep -q "lang=\"$lang\"" "$RUNNER_TEMP/$lang.html"
           done
-      - name: Publier l’image vérifiée sur GHCR
+      - name: Publier l'image vérifiée sur GHCR
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
