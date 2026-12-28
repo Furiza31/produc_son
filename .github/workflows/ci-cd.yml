@@ -1,0 +1,72 @@
+name: CI et publication Docker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run validate
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e
+
+  container:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Construire et démarrer le conteneur
+        run: docker compose up --build --wait --wait-timeout 90
+      - name: Vérifier les pages française et anglaise
+        run: |
+          for lang in fr en; do
+            curl -fsS "http://localhost:3000/$lang" -o "$RUNNER_TEMP/$lang.html"
+            grep -q "lang=\"$lang\"" "$RUNNER_TEMP/$lang.html"
+          done
+      - name: Publier l’image vérifiée sur GHCR
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tag=latest
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+            [[ "$tag" =~ ^v[0-9][a-zA-Z0-9_.-]{0,126}$ ]] || exit 1
+          fi
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for version in "sha-$GITHUB_SHA" "$tag"; do
+            docker tag studio-production:local "$image:$version"
+            docker push "$image:$version"
+          done
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,14 @@
+services:
+  studio:
+    build: .
+    image: ${STUDIO_IMAGE:-studio-production:local}
+    init: true
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${STUDIO_PORT:-3000}:3000'
+    environment:
+      ORIGIN: ${ORIGIN:-http://localhost:${STUDIO_PORT:-3000}}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

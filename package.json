@@ -1,0 +1,65 @@
+{
+  "name": "studio-production",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --emit-ts-declarations",
+    "prepare": "husky && bun run sync",
+    "check": "bun run sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "test:e2e": "playwright test",
+    "test": "bun test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "start": "bun build/index.js",
+    "validate": "bun run check && bun run lint && bun test && bun run build",
+    "sync": "bun run i18n && svelte-kit sync",
+    "lint:staged": "bun --bun run lint-staged"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@lucide/svelte": "^1.96.0",
+    "gsap": "^3.15.1",
+    "nodemailer": "^11.4.1",
+    "sveltekit-superforms": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@inlang/paraglide-js": "^3.2.2",
+    "@inlang/plugin-m-function-matcher": "2",
+    "@inlang/plugin-message-format": "4",
+    "@playwright/test": "^1.65.1",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/enhanced-img": "^1.0.2",
+    "@sveltejs/kit": "^3.2.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "@types/nodemailer": "^8.0.2",
+    "daisyui": "5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  },
+  "lint-staged": {
+    "*.{js,cjs,mjs,ts,cts,mts,svelte,json,jsonc,yml,yaml}": "bun --bun run eslint --fix --max-warnings=0"
+  }
+}

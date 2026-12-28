@@ -1,0 +1,12 @@
+**
+!package.json
+!bun.lock
+!tsconfig.json
+!vite.config.ts
+!messages/**
+!project.inlang/settings.json
+!static/**
+!src/**
+src/lib/paraglide/**
+**/*.e2e.ts
+**/.env*
