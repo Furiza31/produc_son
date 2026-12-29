@@ -9,6 +9,18 @@
 
   const { index }: { index: number } = $props()
 </script>
+{#if index > 0 && index < 4}
+  <Section label={t(`nav${index}`)} title={t('faq')}>
+    {#each [index, index + 3] as n (n)}
+      <details class='collapse collapse-plus rounded-none border-t border-base-300'>
+        <summary class='collapse-title pl-0 font-semibold'>{t(`q${n}`)}</summary>
+        <p class='collapse-content px-0 text-secondary'>{t(n === 1
+          ? 'stage0'
+          : `a${n}`)}</p>
+      </details>
+    {/each}
+  </Section>
+{/if}
 {#if index !== 4}
   <Section label='Studio Produc’son' title={t('cta')} tone='ivory'>
     <div class='flex flex-wrap justify-between gap-6 items-center'><p>{t('ctaCopy')}</p><Button to={href(4)} label={t('contact')} /></div>

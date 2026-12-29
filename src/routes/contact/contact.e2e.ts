@@ -10,9 +10,9 @@ async function readEmail(page: Page) {
   return url.searchParams
 }
 
-test('Contact direct sans formulaire ni paramètre', async ({ page }) => {
+test('Formulaire et contact direct sans paramètre', async ({ page }) => {
   await page.goto('/fr/contact')
-  await expect(page.locator('form')).toHaveCount(0)
+  await expect(page.locator('form')).toHaveCount(1)
   expect((await readEmail(page)).size).toBe(0)
   await expect(page.getByRole('main').getByRole('link', { name: '05 34 31 56 82' })).toHaveAttribute('href', 'tel:+33534315682')
 })
@@ -92,4 +92,51 @@ test('Un lien de devis partagé ne reprend que les choix reconnus, une seule foi
   const email = await readEmail(page)
   expect(email.get('subject')).toBe('Voix off')
   expect(email.get('body')).toBe('Demander l\'extrait — Canal+\nVoix sélectionnées : Raquel\nRusse')
+})
+
+test('Les anciens liens conservent leurs paramètres', async ({ request }) => {
+  for (const [from, to] of [
+    ['contact-1', 'contact'],
+    ['multimedia-et-post-production', 'voix-off-postproduction'],
+  ]) {
+    const response = await request.get(`/${from}?source=studio`, { maxRedirects: 0 })
+    expect(response.status()).toBe(301)
+    expect(response.headers().location).toBe(`/fr/${to}?source=studio`)
+  }
+})
+
+test('Un filtre de casting conserve le choix dans le devis en haut de page', async ({ page }) => {
+  await page.goto('/fr/voix-off-postproduction')
+  await page.getByLabel('Toutes les catégories de voix').selectOption('female')
+  await page.getByLabel('Tous les usages').selectOption('clipAd')
+  await page.getByRole('searchbox').first().fill('Nathalie')
+  await page.getByRole('button', { name: /Ajouter ou retirer.*Nathalie/ }).click()
+  await page.locator('main section').first().getByRole('link', { name: 'Demander un devis' }).click()
+  await expect(page.locator('form')).toContainText('Nathalie')
+  await expect(page.locator('select[name=topic]')).toHaveValue('voice')
+})
+
+test('Le serveur refuse les champs invalides et conserve le texte', async ({ page }) => {
+  await page.goto('/fr/contact')
+  await page.locator('[name=name]').fill('   ')
+  await page.locator('[name=email]').fill('test@example.com')
+  await page.locator('textarea').fill('Exemple de demande')
+  await page.locator('form button').click()
+  await expect(page.getByRole('alert')).toContainText('Vérifiez')
+  await expect(page.locator('textarea')).toHaveValue('Exemple de demande')
+})
+
+test('Sans SMTP le brouillon reprend le programme et les champs saisis', async ({ page }) => {
+  await page.goto('/fr/contact?topic=training&ref=c1')
+  await page.locator('[name=name]').fill('Exemple')
+  await page.locator('[name=email]').fill('test@example.com')
+  await page.locator('textarea').fill('Disponibilités & durée ?')
+  await page.getByRole('button', { name: 'Préparer mon e-mail' }).click()
+  const draft = page.getByRole('link', { name: 'Ouvrir mon brouillon' })
+  await expect(draft).toBeVisible()
+  const params = new URL(await draft.getAttribute('href') ?? '').searchParams
+  expect(params.get('subject')).toBe('Formation')
+  expect(params.get('body')).toContain('Pro Tools\nDisponibilités & durée ?')
+  await page.locator('textarea').fill('Autre demande')
+  await expect(draft).toBeHidden()
 })

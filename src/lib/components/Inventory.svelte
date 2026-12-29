@@ -33,6 +33,7 @@
   })).filter(group => (category === '' || group.id === category) && group.items.length))
 </script>
 <Section label={t('inventory')} title={t('gear')} id='gear' tone='panel'>
+  <p class='mb-6 max-w-3xl'>{t('gearCopy')}</p>
   <div class='my-7 flex flex-wrap items-center gap-4'>
     <input class='input input-lg min-w-0 flex-[1_1_17rem] text-base' type='search' aria-label={t('searchGear')} placeholder={t('searchGear')} bind:value={query} />
     <select class='select select-lg min-w-0 flex-[1_1_12rem] text-base' aria-label={t('categories')} bind:value={category}>

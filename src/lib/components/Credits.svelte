@@ -105,6 +105,13 @@
   </div>
   <div class='mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-base-300 pt-6'>
     <h3 class='font-display text-xl font-bold'>{t('image')}</h3>
-    <p class='text-secondary'>Bouygues Telecom, Suez, Walibi, Midi Olympique, Pierre Fabre.</p>
+    <div class='flex flex-wrap gap-x-7 gap-y-3 font-display text-xl font-bold text-secondary'>{#each [
+      'Bouygues Telecom',
+      'Suez',
+      'Walibi',
+      'Midi Olympique',
+      'Pierre Fabre',
+      'Continental',
+    ] as client (client)}<span>{client}</span>{/each}</div>
   </div>
 </Section>

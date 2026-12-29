@@ -36,8 +36,8 @@
 <section {@attach observe} class={[
   'hero relative isolate overflow-hidden bg-neutral text-base-content',
   index === 0
-    ? 'min-h-[clamp(600px,72svh,790px)]'
-    : 'min-h-[480px]',
+    ? 'min-h-[clamp(490px,62svh,700px)]'
+    : 'min-h-[340px]',
 ]}>
   {#each index === 0
     ? slides
@@ -54,27 +54,32 @@
       : 'low'} />
   {/each}
   <div class='hero-overlay absolute inset-0 -z-10 bg-transparent bg-linear-to-t from-black/95 via-black/65 to-black/15 md:bg-linear-to-r md:from-black/95 md:via-black/60 md:to-black/15'></div>
+  {#if !index}
+    <div class='absolute inset-0 -z-10 bg-linear-to-r from-neutral/70 via-neutral/60 to-transparent md:hidden'></div>
+  {/if}
   <div class={[
     'hero-content mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] justify-start px-0',
     index === 0
-      ? 'pt-44 pb-28 md:pt-24'
-      : 'pt-40 pb-14 md:py-22',
+      ? 'pt-16 pb-26 md:pt-18'
+      : 'py-12 md:py-16',
   ]}>
     <div {@attach reveal}>
-      <p class='mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-widest'><span class='ml-1 size-2 rounded-full bg-primary ring-5 ring-primary/15'></span>Toulouse, France</p>
+      <p class='mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-widest'><span class='ml-1 size-2 rounded-full bg-primary ring-5 ring-primary/15'></span>Studio Produc’son{#if index !== 0} · Toulouse{/if}</p>
       <h1 class={[
         'font-display leading-[1.04] font-bold tracking-tighter',
         index === 0
-          ? 'text-[clamp(1.8125rem,10vw,6rem)] md:text-[clamp(3.375rem,6.42vw,6rem)]'
+          ? 'text-[clamp(1.75rem,9.7vw,5.75rem)] md:text-[clamp(2rem,5.7vw,5.75rem)]'
           : 'text-[clamp(1.875rem,9vw,4.75rem)] md:text-[clamp(3rem,5vw,4.75rem)]',
       ]}>{#if !index}<span class='sr-only'>Studio Produc’son — </span>{/if}
-        {#if !index}{t('intro')}<br />{t('signature')}{:else}{t(`nav${index}`)}{/if}<em class='text-accent not-italic'>.</em>
+        {#if !index}{t('intro')}<br />{t('locationPrefix')} <span class='text-accent text-shadow-lg/60'>{t('city')}</span>{:else}{t(`nav${index}`)}{/if}<em class='text-accent not-italic'>.</em>
       </h1>
-      <p class='mt-6 mb-8 max-w-lg text-base-content/90 md:text-lg'>{t(`desc${index}`)}</p>
+      <p class='mt-5 mb-7 max-w-xl text-base-content/90 md:text-lg'>{t(index === 0
+        ? 'homeCopy'
+        : 'desc3')}</p>
       <div class='flex flex-wrap gap-4'>
         {#if index === 0}
-          <Button to={href(4)} label={t('project')} />
-          <Button to='#spaces' label={t('visit')} secondary down />
+          <Button to='#featured' label={t('hear')} down />
+          <Button to={href(4)} label={t('estimate')} secondary />
         {:else}
           <Button to='#courses' label={t('seeCourses')} down />
           <Button to={quote('training')} label={t('info')} secondary />

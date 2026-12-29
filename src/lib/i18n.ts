@@ -10,7 +10,7 @@ export const paths = [
   '/contact',
 ]
 export function urlFor(locale: 'fr' | 'en', index: number) {
-  return localizeHref(paths[index], { locale })
+  return localizeHref(paths[index], { locale }).replace(/\/$/, '')
 }
 export const href = (index: number, query = '') => urlFor(lang(), index) + query
 export const quote = (topic: string, ref = '') => href(4, `?${new URLSearchParams({ topic, ref })}`)

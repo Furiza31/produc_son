@@ -1,4 +1,6 @@
 <script lang='ts'>
+  import type { Path } from '$app/types'
+  import { resolve } from '$app/paths'
   import Heart from '@lucide/svelte/icons/heart'
   import Search from '@lucide/svelte/icons/search'
   import { onMount } from 'svelte'
@@ -8,6 +10,12 @@
   import SampleCard from './SampleCard.svelte'
   import Section from './Section.svelte'
 
+  const { intro }: { intro: import('svelte').Snippet<[string]> } = $props()
+  const uses = [
+    ...new Set(artists.flatMap(a => a.clips.map(c => c.label))),
+  ]
+  let usage = $state('')
+  let category = $state('')
   let query = $state('')
   let limit = $state(10)
   let language = $state('')
@@ -17,11 +25,12 @@
   let favorites = $state<string[]>([])
   let listenable = $state(false)
   const hits = $derived(filterVoices(query, language, only, favorites)
+    .filter(artist => !category || artist.kind === category)
     .filter(artist => !listenable || artist.src)
     .map(artist => ({
       ...artist,
-      clips: artist.clips.filter(clip => !language || clip.language === language),
-    })))
+      clips: artist.clips.filter(clip => (!language || clip.language === language) && (!usage || clip.label === usage)),
+    })).filter(artist => !usage || artist.clips.length))
   const queue = $derived(hits.flatMap(artist => artist.clips))
   const link = $derived(href(4, `?${new URLSearchParams({
     topic: 'voice',
@@ -47,6 +56,7 @@
     catch { /* kept in memory */ }
   }
 </script>
+{@render intro(link)}
 <Section compact id='voices' label='Casting' title={t('directory')}>
   <div class='mb-4 grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:gap-3'>
     <label class='input input-lg col-span-2 w-full min-w-0 flex-[1_1_15rem] text-base'>
@@ -56,6 +66,14 @@
       <option value="">{t('allLang')}</option>
       {#each voiceLanguages as code (code)}<option value={code}>{t(code)}</option>{/each}
       <option value='unknown'>{t('unknown')}</option>
+    </select>
+    <select class='select select-lg w-full min-w-0 flex-[1_1_11rem] text-base' aria-label={t('allTypes')} bind:value={category} onchange={() => limit = 10}>
+      <option value=''>{t('allVoices')}</option>
+      {#each ['female', 'male', 'unclassified'] as type (type)}<option value={type}>{t(type)}</option>{/each}
+    </select>
+    <select class='select select-lg w-full min-w-0 flex-[1_1_11rem] text-base' aria-label={t('allUses')} bind:value={usage} onchange={() => limit = 10}>
+      <option value=''>{t('allUses')}</option>
+      {#each uses as use (use)}<option value={use}>{t(use)}</option>{/each}
     </select>
     <button class='btn btn-outline h-12 aria-pressed:text-accent' aria-pressed={listenable} onclick={() => listenable = !listenable}>{t('listenNow')}</button>
     <button class='btn btn-outline h-12 aria-pressed:text-accent' aria-pressed={only} onclick={() => {
@@ -73,6 +91,12 @@
         : 'viewAll')}</button>
     {/if}
   </div>
+  {#if favorites.length}
+    <div class='sticky top-20 z-20 mb-4 flex items-center justify-between gap-2 rounded-box bg-base-200 p-3 text-sm shadow-lg lg:top-24'>
+      <a class='link' href='#selection'>{t('review')} ({favorites.length})</a>
+      <a class='btn btn-primary' href={resolve(link as Path)}>{t('project')}</a>
+    </div>
+  {/if}
   <div class='grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5'>
     {#each hits.slice(0, limit) as artist (artist.id)}
       <SampleCard item={artist} clips={artist.clips} {queue} favorite={favorites.includes(artist.id)} onFavorite={() => toggle(artist.id)} />
@@ -86,7 +110,7 @@
     {/if}
 
   </div>
-  <div class='mt-8 rounded-box bg-base-200 p-5 md:p-8'>
+  <div id='selection' class='mt-8 scroll-mt-24 rounded-box bg-base-200 p-5 md:p-8'>
     <h3>{t('chooseProject')}</h3>
     <p class='mt-2 text-sm text-muted'>{t('directoryInfo')}</p>
     {#if favorites.length}

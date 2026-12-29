@@ -11,6 +11,7 @@
   let selected = $state(0)
 </script>
 <Section id='spaces' label={t('tour')} title={t('spaces')} tone='panel'>
+  <p class='mb-7 max-w-3xl text-secondary'>{t('studioVisit')}</p>
   <div class='grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16 items-center'>
     <figure class='aspect-[1.55]'>{#key selected}<img class='size-full object-cover' loading='lazy' src={`/images/${rooms[selected][0]}.webp`} alt={t(rooms[selected][0])} />{/key}</figure>
     <div>

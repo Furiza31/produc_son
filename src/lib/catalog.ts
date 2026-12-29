@@ -22,12 +22,21 @@ export interface Playback {
 }
 
 const audio: Record<string, string> = sources
+// The original catalogue groups the French demos by voice type.
+// The multilingual gallery and unlabelled profiles have no such classification.
+const female = new Set('16 61 55 54 44 09 62 38 10 56 13 08 63 06 20 49 57 50 42 46 64 65 45 27 24 23'.split(' '))
+const male = new Set('66 67 68 48 40 69 70 33 28 71 35 60 26 04 05 53 72 25'.split(' '))
 export const artists = voices.map((voice) => {
   const name = voices.some(other => other.name === voice.name && other.id !== voice.id)
     ? `${voice.name} · ${voice.id.slice(1)}`
     : voice.name
   return {
     ...voice,
+    kind: female.has(voice.id.slice(1))
+      ? 'female'
+      : male.has(voice.id.slice(1))
+        ? 'male'
+        : 'unclassified',
     name,
     category: 'voice',
     src: audio[voice.id] ?? null,

@@ -15,12 +15,16 @@ Depuis ce dossier, avec Bun 1.4.5 et Node.js 24, exécuter `bun install --frozen
 
 ## Contact
 
-La page Contact ouvre la messagerie du visiteur avec un lien `mailto:`. Les liens de devis préremplissent le sujet et le détail de la demande à partir du catalogue. Le visiteur choisit quand envoyer le message. L’adresse se configure dans `src/lib/studio.ts`.
+Le formulaire de contact valide les données côté serveur et reprend les références de la demande. Le destinataire fixe est défini dans `src/lib/studio.ts`. Sans configuration SMTP, le formulaire prépare un brouillon à ouvrir dans la messagerie du visiteur. Une adresse directe reste disponible.
+
+Définir sur le serveur `SMTP_HOST`, `SMTP_PORT` (587 avec STARTTLS par défaut, 465 pour TLS implicite), `SMTP_FROM` (expéditeur autorisé), `SMTP_USER` et `SMTP_PASS`. Garder ces valeurs hors du dépôt. Configurer `ORIGIN` avec l’adresse publique exacte pour que les requêtes POST soient acceptées. L’adresse du visiteur sert de Reply-To. La limite en mémoire est de cinq tentatives SMTP par adresse IP sur dix minutes et par processus. Derrière un proxy, configurer la transmission fiable de l’adresse client dans l’adaptateur Node pour éviter une limite partagée.
+
+Le classement des voix reprend les deux premières rubriques du catalogue d’origine en suivant l’ordre des démos importées. Vérifier les associations avant publication. Les profils non classés restent consultables. Les timbres ne sont pas renseignés.
 
 ## Avant publication
 
 - Confirmer les tarifs, le supplément de 10 €, les surfaces des salles et les légendes des photos avec le studio.
-- Compléter les mentions légales et la politique de confidentialité dans les deux langues. Vérifier les droits des médias.
+- Confirmer l’identité juridique de l’éditeur, le directeur de publication, l’hébergeur et la durée de conservation des messages, puis compléter les deux langues. Vérifier les droits des médias.
 - Valider les associations entre les artistes et les pochettes, ainsi que les langues déduites des intitulés des démos.
 
 ## Catalogues et extraits

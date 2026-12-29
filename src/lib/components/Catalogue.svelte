@@ -1,7 +1,7 @@
 <script lang='ts'>
   import type { Path } from '$app/types'
   import { resolve } from '$app/paths'
-  import { filterEntries } from '#lib/catalog.js'
+  import { entries, filterEntries } from '#lib/catalog.js'
   import { href, quote, t } from '#lib/i18n.js'
   import Button from './Button.svelte'
   import PlayButton from './PlayButton.svelte'
@@ -10,7 +10,23 @@
   const { mode }: { mode: 'featured' | 'library' | 'phone' } = $props()
   let query = $state('')
   let limit = $state(10)
-  const hits = $derived(filterEntries(mode, query))
+  const hits = $derived.by(() => {
+    const results = filterEntries(mode, query)
+    if (mode === 'featured') {
+      for (const id of ['v06', 't1']) {
+        const sample = entries.find(item => item.id === id && item.src)
+        if (sample) {
+          results.push({
+            ...sample,
+            label: id === 't1'
+              ? 'phone'
+              : sample.label,
+          })
+        }
+      }
+    }
+    return results
+  })
 </script>
 <Section id={mode} label={t('listen')} title={t(mode === 'featured'
   ? 'productions'
@@ -30,10 +46,11 @@
           : 'bg-base-200',
       ]}>
         {#if item.photo}<img class='size-14 rounded-field object-cover' loading='lazy' src={`/images/${item.photo}.webp`} alt="" />{/if}
-        <strong class='min-w-0 flex-1 font-display text-base'>{item.name}</strong>
-        <a class='link link-hover text-xs text-secondary' href={resolve(quote(mode === 'featured'
-          ? 'recording'
-          : 'voice', item.id) as Path)}>{t('demo')} ↗</a>
+        <div class='min-w-0 flex-1'>
+          <strong class='block font-display text-base wrap-anywhere'>{item.name}</strong>
+          {#if mode === 'featured' && item.label}<span class='text-sm text-secondary'>{t(item.label)}</span>{/if}
+        </div>
+        {#if mode !== 'featured'}<a class='link link-hover text-xs text-secondary' href={resolve(quote('voice', item.id) as Path)}>{t('demo')} ↗</a>{/if}
         {#if item.src}<PlayButton {item} queue={hits} />{/if}
       </div>
     {:else}<p>{t('empty')}</p>{/each}

@@ -4,7 +4,7 @@
   const { id = undefined, compact = false, label, title, primary = false, tone = '', children }: { id?: string, compact?: boolean, label: string, title: string, primary?: boolean, tone?: 'panel' | 'ivory' | '', children: import('svelte').Snippet } = $props()
 </script>
 <section {id} class={[
-  compact ? 'pt-5 pb-12' : 'py-16 lg:py-24',
+  compact ? 'pt-5 pb-12' : 'py-10 lg:py-16',
   { 'bg-base-200': tone === 'panel', 'bg-base-content text-base-100': tone === 'ivory' },
 ]}>
   <div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%]' {@attach reveal}>

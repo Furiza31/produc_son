@@ -12,21 +12,19 @@
 <div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] flex flex-wrap gap-x-6 gap-y-2 py-5 text-sm font-medium [&_a]:hover:text-accent'>
   {#each [
     'rates',
+    'servicesMusic',
     'spaces',
     'gallery',
-    'listen',
     'gear',
   ] as id (id)}
-    <a href={`#${id === 'listen'
-      ? 'featured'
-      : id}`}>{t(id)} ↓</a>
+    <a href={`#${id}`}>{t(id)} ↓</a>
   {/each}
 </div>
 <Releases />
 <Section label={t('rates')} title={t('rate')} tone='ivory' id='rates'>
   <div class='flex flex-wrap items-center gap-4'><p class='grow'>{t('extra')}</p><Button to={quote('recording')} label={t('estimate')} /></div>
 </Section>
-<Section label='Production' title={t('stages')}>
+<Section id='servicesMusic' label='Production' title={t('stages')}>
   {#each ['recording', 'mixing', 'mastering'] as name, i (i)}
     <div class='grid gap-4 border-t border-base-300 py-7 md:grid-cols-[2fr_3fr]'><h3><em class='mr-3 font-mono text-sm text-accent not-italic'>0{i + 1}</em> {t(name)}</h3><p>{t(`stage${i}`)}</p></div>
   {/each}
