@@ -43,7 +43,7 @@
     ? slides
     : ['cours'] as photo, i (photo)}
     <img class={[
-      'absolute inset-0 size-full object-cover object-[68%_center] md:object-center',
+      'absolute inset-0 size-full object-cover saturate-50 object-[68%_center] md:object-center',
       i === slide
         ? '-z-20 motion-safe:transition-opacity motion-safe:duration-1000'
         : '-z-30 opacity-0 motion-safe:transition-opacity motion-safe:duration-0 motion-safe:delay-1000',
@@ -53,7 +53,7 @@
       ? 'high'
       : 'low'} />
   {/each}
-  <div class='hero-overlay absolute inset-0 -z-10 bg-transparent bg-linear-to-t from-black/95 via-black/60 to-black/15 md:bg-linear-to-r md:from-black/95 md:via-black/55 md:to-black/10'></div>
+  <div class='hero-overlay absolute inset-0 -z-10 bg-transparent bg-linear-to-t from-black/95 via-black/65 to-black/15 md:bg-linear-to-r md:from-black/95 md:via-black/60 md:to-black/15'></div>
   <div class={[
     'hero-content mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] justify-start px-0',
     index === 0

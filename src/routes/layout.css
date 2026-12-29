@@ -27,7 +27,7 @@
   --color-primary-content: #fff;
   --color-secondary: #cdcdcd;
   --color-secondary-content: #0b0b0b;
-  --color-accent: #ff5157;
+  --color-accent: #ff3948;
   --color-accent-content: #0b0b0b;
   --color-neutral: oklch(14% 0.005 285.823);
   --color-neutral-content: oklch(92% 0.004 286.32);
@@ -50,5 +50,5 @@
 }
 
 .btn-primary:not(.btn-soft) {
-  --btn-color: color-mix(in srgb, var(--color-primary) 96%, black);
+  --btn-color: color-mix(in srgb, var(--color-primary) 92%, black);
 }
