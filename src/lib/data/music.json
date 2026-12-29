@@ -1,0 +1,499 @@
+[
+  {
+    "id": "m1",
+    "name": "Intiwatana",
+    "photo": "album-42",
+    "genre": "genreFrenchSong",
+    "duration": 29
+  },
+  {
+    "id": "m2",
+    "name": "Gaël et les anges",
+    "photo": "album-48",
+    "genre": "genreFrenchSong",
+    "duration": 0
+  },
+  {
+    "id": "m3",
+    "name": "Thierry Obadia",
+    "photo": "album-7",
+    "genre": "genreFrenchSong",
+    "duration": 48
+  },
+  {
+    "id": "m4",
+    "name": "Cécilo",
+    "photo": "album-60",
+    "genre": "genreFrenchSong",
+    "duration": 30
+  },
+  {
+    "id": "m5",
+    "name": "Dadef",
+    "photo": "album-54",
+    "genre": "genreJazz",
+    "duration": 29
+  },
+  {
+    "id": "m6",
+    "name": "Erransa 2",
+    "photo": "album-51",
+    "genre": "genreWorldSinging",
+    "duration": 34
+  },
+  {
+    "id": "m24",
+    "name": "Mighty Jordan",
+    "photo": "album-29",
+    "genre": "genreReggae",
+    "duration": 41
+  },
+  {
+    "id": "m8",
+    "name": "Eryn Non Dae",
+    "photo": "album-49",
+    "genre": "genreRock",
+    "duration": 34
+  },
+  {
+    "id": "m9",
+    "name": "Gharbaïn",
+    "photo": "album-40",
+    "genre": "genreWorldSinging",
+    "duration": 29
+  },
+  {
+    "id": "m10",
+    "name": "Freedom Fighters",
+    "photo": "album-45",
+    "genre": "genreReggae",
+    "duration": 28
+  },
+  {
+    "id": "m11",
+    "name": "Jack Perry · Dime",
+    "photo": "album-41",
+    "genre": "genreReggae",
+    "duration": 37
+  },
+  {
+    "id": "m12",
+    "name": "Jaryk Group",
+    "photo": "album-37",
+    "genre": "genreJazz",
+    "duration": 28
+  },
+  {
+    "id": "m13",
+    "name": "Loukima",
+    "photo": "album-33",
+    "genre": "genreFrenchSong",
+    "duration": 33
+  },
+  {
+    "id": "m14",
+    "name": "Patrick Sébastien",
+    "photo": "album-16",
+    "genre": "genrePopular",
+    "duration": 39
+  },
+  {
+    "id": "m15",
+    "name": "Maayan",
+    "photo": "album-30",
+    "genre": "genreWorldSinging",
+    "duration": 28
+  },
+  {
+    "id": "m16",
+    "name": "Les Chorâleuses",
+    "photo": "album-35",
+    "genre": "genreFrenchSong",
+    "duration": 29
+  },
+  {
+    "id": "m17",
+    "name": "Mawaran",
+    "photo": "album-31",
+    "genre": "genreWorld",
+    "duration": 30
+  },
+  {
+    "id": "m18",
+    "name": "Mirage Duo",
+    "photo": "album-26",
+    "genre": "genreWorld",
+    "duration": 29
+  },
+  {
+    "id": "m19",
+    "name": "Moon Club",
+    "photo": "album-27",
+    "genre": "genreFrenchSong",
+    "duration": 35
+  },
+  {
+    "id": "m20",
+    "name": "Orchestre de poche",
+    "photo": "album-21",
+    "genre": "genreJazz",
+    "duration": 23
+  },
+  {
+    "id": "m21",
+    "name": "Poètes du Sud",
+    "photo": "album-17",
+    "genre": "genreOccitanSong",
+    "duration": 27
+  },
+  {
+    "id": "m22",
+    "name": "Ode à Montségur",
+    "photo": "album-25",
+    "genre": "genreOccitanSong",
+    "duration": 67
+  },
+  {
+    "id": "m23",
+    "name": "Medievalia",
+    "photo": "album-28",
+    "genre": "genreMedieval",
+    "duration": 20
+  },
+  {
+    "id": "m7",
+    "name": "Éric Manana",
+    "photo": null,
+    "genre": "genreWorldSinging",
+    "duration": 37
+  },
+  {
+    "id": "m25",
+    "name": "Raisins et Amandes",
+    "photo": "album-18",
+    "genre": "genreWorldSinging",
+    "duration": 32
+  },
+  {
+    "id": "m26",
+    "name": "Rowen",
+    "photo": "album-13",
+    "genre": "genreFolkRock",
+    "duration": 32
+  },
+  {
+    "id": "m27",
+    "name": "Set de Cant",
+    "photo": "album-14",
+    "genre": "genreSinging",
+    "duration": 29
+  },
+  {
+    "id": "m28",
+    "name": "Sissi and the Funk Factory",
+    "photo": "album-11",
+    "genre": "genreReggae",
+    "duration": 33
+  },
+  {
+    "id": "m29",
+    "name": "SWR",
+    "photo": "album-8",
+    "genre": "genreRap",
+    "duration": 34
+  },
+  {
+    "id": "m30",
+    "name": "Troubadours Art Ensemble",
+    "photo": "album-3",
+    "genre": "genreWorldSinging",
+    "duration": 37
+  },
+  {
+    "id": "m31",
+    "name": "Voix de femmes troubadours",
+    "photo": "album-4",
+    "genre": "genreWorldSinging",
+    "duration": 36
+  },
+  {
+    "id": "m32",
+    "name": "Arnaut Daniel",
+    "photo": "album-64",
+    "genre": "genrePianoVoice",
+    "duration": 28
+  },
+  {
+    "id": "m33",
+    "name": "Bimaï Bop · Vol. 1",
+    "photo": "album-61",
+    "genre": "genreJazz",
+    "duration": 26
+  },
+  {
+    "id": "m34",
+    "name": "Bimaï Bop · Vol. 2",
+    "photo": "album-65",
+    "genre": "genreJazz",
+    "duration": 25
+  },
+  {
+    "id": "m35",
+    "name": "Séverine Bonnin",
+    "photo": "album-1",
+    "genre": "genreOccitan",
+    "duration": 80
+  },
+  {
+    "id": "cover2",
+    "name": "Will Barber",
+    "photo": "album-2",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover5",
+    "name": "Une idée d’enfant",
+    "photo": "album-5",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover6",
+    "name": "Symphonia Celestia",
+    "photo": "album-6",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover9",
+    "name": "Thierry Gomar",
+    "photo": "album-9",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover10",
+    "name": "Sol e Lua",
+    "photo": "album-10",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover12",
+    "name": "SHOGR",
+    "photo": "album-12",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover15",
+    "name": "Sandra Hurtado-Ros",
+    "photo": "album-15",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover19",
+    "name": "Obadia · Pardon",
+    "photo": "album-19",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover20",
+    "name": "Otra Mar",
+    "photo": "album-20",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover22",
+    "name": "Ouassen",
+    "photo": "album-22",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover23",
+    "name": "Olivier Villa",
+    "photo": "album-23",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover24",
+    "name": "Muriel Batbie-Castell",
+    "photo": "album-24",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover32",
+    "name": "La Tròba · Vol. 5",
+    "photo": "album-32",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover34",
+    "name": "Les preuves du passé",
+    "photo": "album-34",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover36",
+    "name": "Les musiciens de la ville de Brême",
+    "photo": "album-36",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover38",
+    "name": "La Tròba · Vol. 4",
+    "photo": "album-38",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover39",
+    "name": "Jah Mac",
+    "photo": "album-39",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover43",
+    "name": "Intiwatana",
+    "photo": "album-43",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover44",
+    "name": "Géod · La grande traversée",
+    "photo": "album-44",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover46",
+    "name": "Géod · Étrange déchu",
+    "photo": "album-46",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover47",
+    "name": "Géod",
+    "photo": "album-47",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover50",
+    "name": "Emia",
+    "photo": "album-50",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover52",
+    "name": "Embarrats",
+    "photo": "album-52",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover53",
+    "name": "Elaine et João",
+    "photo": "album-53",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover55",
+    "name": "Philémon et le petit Martien",
+    "photo": "album-55",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover56",
+    "name": "Demazadi Trio",
+    "photo": "album-56",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover57",
+    "name": "Chouchou",
+    "photo": "album-57",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover58",
+    "name": "Chloé",
+    "photo": "album-58",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover59",
+    "name": "Les Bluesdoseurs",
+    "photo": "album-59",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover62",
+    "name": "Cantando Españas",
+    "photo": "album-62",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover63",
+    "name": "Blue Indigo",
+    "photo": "album-63",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover66",
+    "name": "Albada",
+    "photo": "album-66",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover67",
+    "name": "AK Mundia",
+    "photo": "album-67",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover68",
+    "name": "ADN",
+    "photo": "album-68",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover69",
+    "name": "Aire y Fuego",
+    "photo": "album-69",
+    "genre": "sessions",
+    "duration": 0
+  },
+  {
+    "id": "cover70",
+    "name": "Adamenth",
+    "photo": "album-70",
+    "genre": "sessions",
+    "duration": 0
+  }
+]

@@ -3,360 +3,1214 @@
     "id": "v01",
     "name": "Raquel",
     "photo": "portrait-1",
-    "language": null
+    "clips": [
+      {
+        "id": "v01",
+        "label": "clipDemo",
+        "language": "es",
+        "duration": 31
+      },
+      {
+        "id": "v01-2",
+        "label": "clipDemo",
+        "language": "enVoice",
+        "duration": 29
+      },
+      {
+        "id": "v01-3",
+        "label": "clipDemo",
+        "language": "br",
+        "duration": 22
+      },
+      {
+        "id": "v01-4",
+        "label": "clipDemo",
+        "language": "pt",
+        "duration": 29
+      }
+    ]
   },
   {
     "id": "v02",
     "name": "Phil",
     "photo": "portrait-2",
-    "language": null
+    "clips": [
+      {
+        "id": "v02",
+        "label": "clipDocumentary",
+        "language": "enVoice",
+        "duration": 33
+      },
+      {
+        "id": "v02-2",
+        "label": "clipPhone",
+        "language": "enVoice",
+        "duration": 18
+      }
+    ]
   },
   {
     "id": "v03",
     "name": "Patrick",
-    "photo": null,
-    "language": null
+    "photo": "portrait-3",
+    "clips": []
   },
   {
     "id": "v04",
     "name": "Olivier-Clément",
-    "photo": null,
-    "language": null
+    "photo": "portrait-4",
+    "clips": [
+      {
+        "id": "v04",
+        "label": "clipTale",
+        "language": "fr",
+        "duration": 77
+      },
+      {
+        "id": "v04-2",
+        "label": "clipTale",
+        "language": "fr",
+        "duration": 66
+      }
+    ]
   },
   {
     "id": "v05",
     "name": "Olivier",
-    "photo": null,
-    "language": null
+    "photo": "portrait-5",
+    "clips": [
+      {
+        "id": "v05",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 33
+      }
+    ]
   },
   {
     "id": "v06",
     "name": "Nathalie",
-    "photo": null,
-    "language": null
+    "photo": "portrait-6",
+    "clips": [
+      {
+        "id": "v06",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      },
+      {
+        "id": "v06-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 28
+      }
+    ]
   },
   {
     "id": "v07",
     "name": "Natacha",
-    "photo": null,
-    "language": null
+    "photo": "portrait-7",
+    "clips": []
   },
   {
     "id": "v08",
     "name": "Mallorie",
-    "photo": null,
-    "language": null
+    "photo": "portrait-8",
+    "clips": [
+      {
+        "id": "v08",
+        "label": "clipTutorial",
+        "language": "fr",
+        "duration": 23
+      },
+      {
+        "id": "v08-2",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 22
+      }
+    ]
   },
   {
     "id": "v09",
     "name": "Lucie",
-    "photo": null,
-    "language": null
+    "photo": "portrait-9",
+    "clips": [
+      {
+        "id": "v09",
+        "label": "clipNarrative",
+        "language": "fr",
+        "duration": 46
+      },
+      {
+        "id": "v09-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 32
+      },
+      {
+        "id": "v09-3",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 17
+      }
+    ]
   },
   {
     "id": "v10",
     "name": "Lucile",
-    "photo": null,
-    "language": null
+    "photo": "portrait-10",
+    "clips": [
+      {
+        "id": "v10",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 32
+      }
+    ]
   },
   {
     "id": "v11",
     "name": "Lou",
-    "photo": null,
-    "language": null
+    "photo": "portrait-11",
+    "clips": []
   },
   {
     "id": "v12",
     "name": "Liya",
-    "photo": null,
-    "language": "ru"
+    "photo": "portrait-12",
+    "clips": [
+      {
+        "id": "v12",
+        "label": "clipDemo",
+        "language": "ru",
+        "duration": 41
+      }
+    ]
   },
   {
     "id": "v13",
     "name": "Laurence",
-    "photo": null,
-    "language": null
+    "photo": "portrait-13",
+    "clips": [
+      {
+        "id": "v13",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 23
+      },
+      {
+        "id": "v13-2",
+        "label": "clipBillboard",
+        "language": "fr",
+        "duration": 22
+      }
+    ]
   },
   {
     "id": "v14",
     "name": "Laura",
-    "photo": null,
-    "language": null
+    "photo": "portrait-14",
+    "clips": [
+      {
+        "id": "v14",
+        "label": "clipDemo",
+        "language": "enVoice",
+        "duration": 35
+      }
+    ]
   },
   {
     "id": "v15",
     "name": "Kristina",
-    "photo": null,
-    "language": null
+    "photo": "portrait-15",
+    "clips": [
+      {
+        "id": "v15",
+        "label": "clipDemo",
+        "language": "us",
+        "duration": 30
+      }
+    ]
   },
   {
     "id": "v16",
     "name": "Anne",
     "photo": "portrait-16",
-    "language": null
+    "clips": [
+      {
+        "id": "v16",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 27
+      }
+    ]
   },
   {
     "id": "v17",
     "name": "Andrew",
     "photo": "portrait-17",
-    "language": null
+    "clips": [
+      {
+        "id": "v17",
+        "label": "clipDemo",
+        "language": "enVoice",
+        "duration": 24
+      }
+    ]
   },
   {
     "id": "v18",
     "name": "Yasmine",
     "photo": "portrait-18",
-    "language": null
+    "clips": [
+      {
+        "id": "v18",
+        "label": "clipDocumentary",
+        "language": "ar",
+        "duration": 25
+      },
+      {
+        "id": "v18-2",
+        "label": "clipPhone",
+        "language": "ar",
+        "duration": 13
+      }
+    ]
   },
   {
     "id": "v19",
     "name": "Amandine",
     "photo": "portrait-19",
-    "language": null
+    "clips": []
   },
   {
     "id": "v20",
     "name": "Véronique",
     "photo": "portrait-20",
-    "language": null
+    "clips": [
+      {
+        "id": "v20",
+        "label": "clipTale",
+        "language": "fr",
+        "duration": 49
+      },
+      {
+        "id": "v20-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 19
+      }
+    ]
   },
   {
     "id": "v21",
     "name": "Vanessa",
-    "photo": null,
-    "language": null
+    "photo": "portrait-21",
+    "clips": [
+      {
+        "id": "v21",
+        "label": "clipAd",
+        "language": "enVoice",
+        "duration": 38
+      },
+      {
+        "id": "v21-2",
+        "label": "clipLearning",
+        "language": "enVoice",
+        "duration": 13
+      }
+    ]
   },
   {
     "id": "v22",
     "name": "Tim",
-    "photo": null,
-    "language": null
+    "photo": "portrait-22",
+    "clips": [
+      {
+        "id": "v22",
+        "label": "clipCartoon",
+        "language": "de",
+        "duration": 20
+      },
+      {
+        "id": "v22-2",
+        "label": "clipLearning",
+        "language": "de",
+        "duration": 26
+      }
+    ]
   },
   {
     "id": "v23",
     "name": "Sophie",
-    "photo": null,
-    "language": null
+    "photo": "portrait-23",
+    "clips": [
+      {
+        "id": "v23",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 145
+      },
+      {
+        "id": "v23-2",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 14
+      }
+    ]
   },
   {
     "id": "v24",
     "name": "Séverine",
-    "photo": null,
-    "language": null
+    "photo": "portrait-24",
+    "clips": [
+      {
+        "id": "v24",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 24
+      },
+      {
+        "id": "v24-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 32
+      }
+    ]
   },
   {
     "id": "v25",
     "name": "Thomas",
-    "photo": null,
-    "language": null
+    "photo": "portrait-25",
+    "clips": [
+      {
+        "id": "v25",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 45
+      },
+      {
+        "id": "v25-2",
+        "label": "clipDemo",
+        "language": "enVoice",
+        "duration": 29
+      }
+    ]
   },
   {
     "id": "v26",
     "name": "Sébastien",
-    "photo": null,
-    "language": null
+    "photo": "portrait-26",
+    "clips": [
+      {
+        "id": "v26",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 28
+      }
+    ]
   },
   {
     "id": "v27",
     "name": "Sarah",
-    "photo": null,
-    "language": null
+    "photo": "portrait-27",
+    "clips": [
+      {
+        "id": "v27",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 23
+      },
+      {
+        "id": "v27-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 31
+      }
+    ]
   },
   {
     "id": "v28",
     "name": "Samuel",
-    "photo": null,
-    "language": null
+    "photo": "portrait-28",
+    "clips": [
+      {
+        "id": "v28",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 26
+      },
+      {
+        "id": "v28-2",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 34
+      }
+    ]
   },
   {
     "id": "v29",
     "name": "Régis",
-    "photo": null,
-    "language": null
+    "photo": "portrait-29",
+    "clips": []
   },
   {
     "id": "v30",
     "name": "Richard",
-    "photo": null,
-    "language": null
+    "photo": "portrait-30",
+    "clips": []
   },
   {
     "id": "v31",
     "name": "Karolina",
     "photo": "portrait-31",
-    "language": null
+    "clips": [
+      {
+        "id": "v31",
+        "label": "clipDemo",
+        "language": "pl",
+        "duration": 32
+      }
+    ]
   },
   {
     "id": "v32",
     "name": "Juliette",
     "photo": "portrait-32",
-    "language": null
+    "clips": []
   },
   {
     "id": "v33",
     "name": "Jonathan",
     "photo": "portrait-33",
-    "language": null
+    "clips": [
+      {
+        "id": "v33",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 8
+      },
+      {
+        "id": "v33-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 15
+      }
+    ]
   },
   {
     "id": "v34",
     "name": "John",
     "photo": "portrait-34",
-    "language": null
+    "clips": [
+      {
+        "id": "v34",
+        "label": "clipCorporate",
+        "language": "us",
+        "duration": 96
+      },
+      {
+        "id": "v34-2",
+        "label": "clipVoiceOver",
+        "language": "us",
+        "duration": 27
+      }
+    ]
   },
   {
     "id": "v35",
     "name": "Jean-Paul",
     "photo": "portrait-35",
-    "language": null
+    "clips": [
+      {
+        "id": "v35",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 44
+      }
+    ]
   },
   {
     "id": "v36",
     "name": "Irla",
-    "photo": null,
-    "language": null
+    "photo": "portrait-36",
+    "clips": [
+      {
+        "id": "v36",
+        "label": "clipDemo",
+        "language": "de",
+        "duration": 22
+      }
+    ]
   },
   {
     "id": "v37",
     "name": "Laura",
-    "photo": null,
-    "language": null
+    "photo": "portrait-37",
+    "clips": [
+      {
+        "id": "v37",
+        "label": "clipDemo",
+        "language": "it",
+        "duration": 38
+      }
+    ]
   },
   {
     "id": "v38",
     "name": "Gaelle",
-    "photo": null,
-    "language": null
+    "photo": "portrait-38",
+    "clips": [
+      {
+        "id": "v38",
+        "label": "clipTutorial",
+        "language": "fr",
+        "duration": 65
+      },
+      {
+        "id": "v38-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 24
+      },
+      {
+        "id": "v38-3",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      }
+    ]
   },
   {
     "id": "v39",
     "name": "Georges",
-    "photo": null,
-    "language": null
+    "photo": "portrait-39",
+    "clips": []
   },
   {
     "id": "v40",
     "name": "Franck",
-    "photo": null,
-    "language": null
+    "photo": "portrait-40",
+    "clips": [
+      {
+        "id": "v40",
+        "label": "clipImpressions",
+        "language": "fr",
+        "duration": 108
+      },
+      {
+        "id": "v40-2",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 26
+      },
+      {
+        "id": "v40-3",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      }
+    ]
   },
   {
     "id": "v41",
     "name": "Frédéric",
-    "photo": null,
-    "language": null
+    "photo": "portrait-41",
+    "clips": []
   },
   {
     "id": "v42",
     "name": "Eva",
-    "photo": null,
-    "language": null
+    "photo": "portrait-42",
+    "clips": [
+      {
+        "id": "v42",
+        "label": "clipAudiobook",
+        "language": "fr",
+        "duration": 29
+      },
+      {
+        "id": "v42-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 42
+      }
+    ]
   },
   {
     "id": "v43",
     "name": "Ester",
-    "photo": null,
-    "language": null
+    "photo": "portrait-43",
+    "clips": [
+      {
+        "id": "v43",
+        "label": "clipDocumentary",
+        "language": "es",
+        "duration": 21
+      },
+      {
+        "id": "v43-2",
+        "label": "clipPhone",
+        "language": "es",
+        "duration": 17
+      }
+    ]
   },
   {
     "id": "v44",
     "name": "Emmanuelle",
-    "photo": null,
-    "language": null
+    "photo": "portrait-44",
+    "clips": [
+      {
+        "id": "v44",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 18
+      }
+    ]
   },
   {
     "id": "v45",
     "name": "Emilie",
-    "photo": null,
-    "language": null
+    "photo": "portrait-45",
+    "clips": [
+      {
+        "id": "v45",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 15
+      }
+    ]
   },
   {
     "id": "v46",
     "name": "Elsa",
     "photo": "portrait-46",
-    "language": null
+    "clips": [
+      {
+        "id": "v46",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 25
+      },
+      {
+        "id": "v46-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 34
+      },
+      {
+        "id": "v46-3",
+        "label": "clipSoftRadio",
+        "language": "fr",
+        "duration": 16
+      }
+    ]
   },
   {
     "id": "v47",
     "name": "Christophe",
     "photo": "portrait-47",
-    "language": null
+    "clips": []
   },
   {
     "id": "v48",
     "name": "Cyril",
-    "photo": null,
-    "language": null
+    "photo": "portrait-48",
+    "clips": [
+      {
+        "id": "v48",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 31
+      },
+      {
+        "id": "v48-2",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 35
+      }
+    ]
   },
   {
     "id": "v49",
     "name": "Delphine",
-    "photo": null,
-    "language": null
+    "photo": "portrait-49",
+    "clips": [
+      {
+        "id": "v49",
+        "label": "clipTutorial",
+        "language": "fr",
+        "duration": 16
+      },
+      {
+        "id": "v49-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 22
+      }
+    ]
   },
   {
     "id": "v50",
     "name": "Clémence",
-    "photo": null,
-    "language": null
+    "photo": "portrait-50",
+    "clips": [
+      {
+        "id": "v50",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 31
+      },
+      {
+        "id": "v50-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 28
+      }
+    ]
   },
   {
     "id": "v51",
     "name": "Clare",
-    "photo": null,
-    "language": null
+    "photo": "portrait-51",
+    "clips": []
   },
   {
     "id": "v52",
     "name": "Claire",
-    "photo": null,
-    "language": null
+    "photo": "portrait-52",
+    "clips": [
+      {
+        "id": "v52",
+        "label": "clipDemo",
+        "language": "es",
+        "duration": 27
+      }
+    ]
   },
   {
     "id": "v53",
     "name": "Christian",
-    "photo": null,
-    "language": null
+    "photo": "portrait-53",
+    "clips": [
+      {
+        "id": "v53",
+        "label": "clipTale",
+        "language": "fr",
+        "duration": 33
+      }
+    ]
   },
   {
     "id": "v54",
     "name": "Chloé",
-    "photo": null,
-    "language": null
+    "photo": "portrait-54",
+    "clips": [
+      {
+        "id": "v54",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 31
+      },
+      {
+        "id": "v54-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 24
+      }
+    ]
   },
   {
     "id": "v55",
     "name": "Catherine",
-    "photo": null,
-    "language": null
+    "photo": "portrait-55",
+    "clips": [
+      {
+        "id": "v55",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 22
+      }
+    ]
   },
   {
     "id": "v56",
     "name": "Elsa",
-    "photo": null,
-    "language": null
+    "photo": "portrait-56",
+    "clips": [
+      {
+        "id": "v56",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 27
+      },
+      {
+        "id": "v56-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 14
+      },
+      {
+        "id": "v56-3",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 20
+      }
+    ]
   },
   {
     "id": "v57",
     "name": "Audrey",
-    "photo": null,
-    "language": null
+    "photo": "portrait-57",
+    "clips": [
+      {
+        "id": "v57",
+        "label": "clipTutorial",
+        "language": "fr",
+        "duration": 28
+      },
+      {
+        "id": "v57-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      }
+    ]
   },
   {
     "id": "v58",
     "name": "Carmelo",
-    "photo": null,
-    "language": null
+    "photo": "portrait-58",
+    "clips": [
+      {
+        "id": "v58",
+        "label": "clipDemo",
+        "language": "es",
+        "duration": 40
+      }
+    ]
   },
   {
     "id": "v59",
     "name": "Anso",
-    "photo": null,
-    "language": null
+    "photo": "portrait-59",
+    "clips": []
   },
   {
     "id": "v60",
     "name": "Bruno",
-    "photo": null,
-    "language": null
+    "photo": "portrait-60",
+    "clips": [
+      {
+        "id": "v60",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 31
+      },
+      {
+        "id": "v60-2",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 28
+      }
+    ]
+  },
+  {
+    "id": "v61",
+    "name": "AnneSo",
+    "photo": "portrait-61",
+    "clips": [
+      {
+        "id": "v61",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 32
+      },
+      {
+        "id": "v61-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      },
+      {
+        "id": "v61-3",
+        "label": "clipSungAd",
+        "language": "fr",
+        "duration": 25
+      }
+    ]
+  },
+  {
+    "id": "v62",
+    "name": "Éliane",
+    "photo": "portrait-62",
+    "clips": [
+      {
+        "id": "v62",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 14
+      },
+      {
+        "id": "v62-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 42
+      },
+      {
+        "id": "v62-3",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 27
+      }
+    ]
+  },
+  {
+    "id": "v63",
+    "name": "Rose",
+    "photo": "portrait-63",
+    "clips": [
+      {
+        "id": "v63",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 25
+      },
+      {
+        "id": "v63-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 26
+      },
+      {
+        "id": "v63-3",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      }
+    ]
+  },
+  {
+    "id": "v64",
+    "name": "Hélène D",
+    "photo": "portrait-64",
+    "clips": [
+      {
+        "id": "v64",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 45
+      },
+      {
+        "id": "v64-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 23
+      }
+    ]
+  },
+  {
+    "id": "v65",
+    "name": "Eva G",
+    "photo": "portrait-65",
+    "clips": [
+      {
+        "id": "v65",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 56
+      },
+      {
+        "id": "v65-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 25
+      },
+      {
+        "id": "v65-3",
+        "label": "clipCorporate",
+        "language": "fr",
+        "duration": 40
+      }
+    ]
+  },
+  {
+    "id": "v66",
+    "name": "François",
+    "photo": "portrait-66",
+    "clips": [
+      {
+        "id": "v66",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 24
+      },
+      {
+        "id": "v66-2",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 27
+      },
+      {
+        "id": "v66-3",
+        "label": "clipDuoRose",
+        "language": "fr",
+        "duration": 30
+      }
+    ]
+  },
+  {
+    "id": "v67",
+    "name": "Victor",
+    "photo": "portrait-67",
+    "clips": [
+      {
+        "id": "v67",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 31
+      },
+      {
+        "id": "v67-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 23
+      }
+    ]
+  },
+  {
+    "id": "v68",
+    "name": "Alfred",
+    "photo": "portrait-68",
+    "clips": [
+      {
+        "id": "v68",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 21
+      },
+      {
+        "id": "v68-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 23
+      }
+    ]
+  },
+  {
+    "id": "v69",
+    "name": "Marc Aurèle",
+    "photo": "portrait-69",
+    "clips": [
+      {
+        "id": "v69",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 9
+      },
+      {
+        "id": "v69-2",
+        "label": "clipDemo",
+        "language": "fr",
+        "duration": 71
+      },
+      {
+        "id": "v69-3",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 12
+      }
+    ]
+  },
+  {
+    "id": "v70",
+    "name": "Nicolas G",
+    "photo": "portrait-70",
+    "clips": [
+      {
+        "id": "v70",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 22
+      },
+      {
+        "id": "v70-2",
+        "label": "clipAd",
+        "language": "fr",
+        "duration": 30
+      },
+      {
+        "id": "v70-3",
+        "label": "clipLearning",
+        "language": "fr",
+        "duration": 20
+      }
+    ]
+  },
+  {
+    "id": "v71",
+    "name": "Nicolas S",
+    "photo": "portrait-71",
+    "clips": [
+      {
+        "id": "v71",
+        "label": "clipWildlife",
+        "language": "fr",
+        "duration": 55
+      },
+      {
+        "id": "v71-2",
+        "label": "clipTravel",
+        "language": "fr",
+        "duration": 45
+      },
+      {
+        "id": "v71-3",
+        "label": "clipRadioAd",
+        "language": "fr",
+        "duration": 33
+      }
+    ]
+  },
+  {
+    "id": "v72",
+    "name": "Pape",
+    "photo": "portrait-72",
+    "clips": [
+      {
+        "id": "v72",
+        "label": "clipDocumentary",
+        "language": "fr",
+        "duration": 31
+      }
+    ]
+  },
+  {
+    "id": "v73",
+    "name": "Alban",
+    "photo": "portrait-73",
+    "clips": [
+      {
+        "id": "v73",
+        "label": "clipDemo",
+        "language": "de",
+        "duration": 34
+      }
+    ]
+  },
+  {
+    "id": "v74",
+    "name": "Camille",
+    "photo": "portrait-74",
+    "clips": [
+      {
+        "id": "v74",
+        "label": "clipDemo",
+        "language": "enVoice",
+        "duration": 25
+      }
+    ]
   }
 ]

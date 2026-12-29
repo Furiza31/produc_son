@@ -1,40 +1,83 @@
 import sources from './data/audio.json'
+import albums from './data/music.json'
 import tracks from './data/tracks.json'
 import voices from './data/voices.json'
 
 export const fold = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036F]/g, '').trim()
-export const artists = voices.map(v => ({
-  ...v,
-  name: voices.filter(other => other.name === v.name).length > 1
-    ? `${v.name} · ${v.id.slice(1)}`
-    : v.name,
-})).sort((a, b) => Number(!!b.photo) - Number(!!a.photo) || fold(a.name).localeCompare(fold(b.name), 'fr'))
+
 export interface Entry {
   id: string
   name: string
   category: string
   photo?: string | null
-  language?: string | null
   src: string | null
+  duration?: number
+  label?: string
+  language?: string
 }
-export interface Playback { active: (id: string) => boolean, toggle: (item: Entry) => void }
-const audio: Record<string, string> = sources
-export const entries: Entry[] = [
-  ...artists.map(v => ({ ...v, category: 'voice' })),
-  ...tracks,
-  { id: 'music', category: 'music', name: 'Studio Produc’son' },
-].map(item => ({ ...item, src: audio[item.id] || null }))
+export interface Playback {
+  active: (id: string) => boolean
+  current: (id: string) => boolean
+  toggle: (item: Entry, queue: Entry[]) => void
+}
 
-export function filterEntries(mode: string, query: string, language: string, only: boolean, favorites: string[]) {
+const audio: Record<string, string> = sources
+export const artists = voices.map((voice) => {
+  const name = voices.some(other => other.name === voice.name && other.id !== voice.id)
+    ? `${voice.name} · ${voice.id.slice(1)}`
+    : voice.name
+  return {
+    ...voice,
+    name,
+    category: 'voice',
+    src: audio[voice.id] ?? null,
+    clips: voice.clips.map(clip => ({
+      ...clip,
+      name,
+      category: 'voice',
+      photo: voice.photo,
+      src: audio[clip.id],
+    })),
+  }
+}).sort((a, b) => Number(!!b.src) - Number(!!a.src) || a.name.localeCompare(b.name, 'fr'))
+
+export const releases = albums.map(item => ({
+  ...item,
+  category: 'album',
+  label: item.genre,
+  src: audio[item.id] ?? null,
+})).sort((a, b) => Number(!!b.src) - Number(!!a.src))
+
+const references = tracks.map(track => ({ ...track, src: audio[track.id] ?? null }))
+export const entries: Entry[] = [
+  ...artists.flatMap<Entry>(artist => artist.clips.length
+    ? artist.clips
+    : [artist]),
+  ...releases,
+  ...references,
+]
+
+export function filterEntries(mode: 'featured' | 'library' | 'phone', query: string): Entry[] {
+  if (mode === 'featured')
+    return releases.filter(item => item.src).slice(0, 4)
   const keyword = fold(query)
-  return entries.filter(item =>
-    (mode === 'featured'
-      ? ['music', 'phone'].includes(item.category)
-      : item.category === mode)
-    && fold(item.name).includes(keyword)
-    && (!language || (item.language || 'unknown') === language)
-    && (!only || favorites.includes(item.id)),
-  )
+  return references.filter(item => item.category === mode && fold(item.name).includes(keyword))
+}
+
+export function filterVoices(query: string, language: string, only: boolean, favorites: string[]) {
+  const keyword = fold(query)
+  return artists.filter(artist => fold(artist.name).includes(keyword)
+    && (!language || (language === 'unknown'
+      ? !artist.clips.length
+      : artist.clips.some(clip => clip.language === language)))
+    && (!only || favorites.includes(artist.id)))
+}
+
+export const voiceLanguages = [
+  ...new Set(artists.flatMap(artist => artist.clips.map(clip => clip.language))),
+]
+export function formatTime(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 }
 
 export const topics = [
@@ -54,6 +97,10 @@ export const languages = [
   'de',
   'ru',
   'es',
+  'pl',
+  'ar',
+  'pt',
+  'br',
 ]
 export function describeRequest(search: Pick<URLSearchParams, 'get'>, t: (key: string) => string) {
   const selection = (search.get('voices') || '').split(',')

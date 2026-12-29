@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
-import { artists, describeRequest, entries, filterEntries, fold } from '../src/lib/catalog'
+import { artists, describeRequest, entries, filterEntries, filterVoices, fold } from '../src/lib/catalog'
 
 test('Recherche et sélection de comédiens', () => {
-  expect(filterEntries('voice', '', '', false, [])).toHaveLength(60)
-  expect(filterEntries('voice', 'veronique', '', false, [])[0].name).toBe('Véronique')
-  expect(filterEntries('voice', '', '', true, ['v01'])[0].name).toBe('Raquel')
+  expect(filterVoices('', '', false, [])).toHaveLength(74)
+  expect(filterVoices('veronique', '', false, [])[0].name).toBe('Véronique')
+  expect(filterVoices('', '', true, ['v01'])[0].name).toBe('Raquel')
   const query = new URLSearchParams('voices=v01,inconnu&ref=zzz&language=xx')
   expect(describeRequest(query, key => key)).toBe('selection : Raquel')
 })
@@ -24,17 +24,26 @@ test('Le catalogue ne contient aucun identifiant ambigu', () => {
 
 test('Recherche, langue et favoris se combinent sans élargir les résultats', () => {
   const favorites = ['v01', 'v12']
-  expect(filterEntries('voice', 'li', 'ru', true, favorites).map(item => item.name)).toEqual(['Liya'])
-  expect(filterEntries('voice', '', 'unknown', true, favorites).map(item => item.name)).toEqual(['Raquel'])
-  expect(filterEntries('voice', 'li', 'ru', true, ['v01'])).toEqual([])
-  expect(filterEntries('voice', '', '', true, [])).toEqual([])
+  expect(filterVoices('li', 'ru', true, favorites).map(item => item.name)).toEqual(['Liya'])
+  expect(filterVoices('', 'es', true, favorites).map(item => item.name)).toEqual(['Raquel'])
+  expect(filterVoices('li', 'ru', true, ['v01'])).toEqual([])
+  expect(filterVoices('', '', true, [])).toEqual([])
 })
 
-test('Les productions mises en avant excluent les voix et la bibliothèque', () => {
-  const featured = filterEntries('featured', '', '', false, [])
-  expect(featured.map(item => item.name)).toContain('Canal+')
-  expect(featured.map(item => item.id)).toContain('music')
-  expect(featured.every(item => ['phone', 'music'].includes(item.category))).toBe(true)
+test('L’accueil propose quatre productions musicales écoutables', () => {
+  const featured = filterEntries('featured', '')
+  expect(featured).toHaveLength(4)
+  expect(featured.every(item => item.category === 'album' && item.src)).toBe(true)
+})
+
+test('Chaque démo vocale a une piste, une langue et une durée', () => {
+  const clips = artists.flatMap(artist => artist.clips)
+  expect(clips).toHaveLength(118)
+  for (const clip of clips) {
+    expect(clip.src).toBeTruthy()
+    expect(clip.language).toBeTruthy()
+    expect(clip.duration).toBeGreaterThan(0)
+  }
 })
 
 test('Le devis distingue un extrait individuel et une liste de voix', () => {

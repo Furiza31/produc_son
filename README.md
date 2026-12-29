@@ -21,7 +21,13 @@ La page Contact ouvre la messagerie du visiteur avec un lien `mailto:`. Les lien
 
 - Confirmer les tarifs, le supplément de 10 €, les surfaces des salles et les légendes des photos avec le studio.
 - Compléter les mentions légales et la politique de confidentialité dans les deux langues. Vérifier les droits des médias.
-- Pour chaque extrait autorisé, placer le fichier dans `static/audio/` et associer son identifiant à son chemin dans `src/lib/data/audio.json`, par exemple `{"v01":"/audio/v01.mp3"}`. Vérifier les identifiants dans `voices.json` et `tracks.json`. La clé `music` désigne le portfolio musical. Les références sans audio proposent une demande d’extrait.
+- Valider les associations entre les artistes et les pochettes, ainsi que les langues déduites des intitulés des démos.
+
+## Catalogues et extraits
+
+Les pages [Musique](https://www.studioproducson.com/musique) et [Multimédia et post-production](https://www.studioproducson.com/multimedia-et-post-production) du site d’origine ont servi à constituer les catalogues. Dans `src/lib/data/`, `music.json` décrit les productions, `voices.json` regroupe les démos par personne et `tracks.json` contient les attentes téléphoniques et la bibliothèque musicale.
+
+Pour ajouter un extrait, placer le MP3 dans `static/audio/` et associer son identifiant à son chemin dans `src/lib/data/audio.json`. Conserver les identifiants des profils pour les liens de devis. La première démo reprend celui du profil, les suivantes portent un suffixe (`v01-2`, `v01-3`). Renseigner les durées en secondes. Le lecteur charge les pistes à la demande. Les fiches sans extrait renvoient vers le contact, notamment celle de Gaël et les anges dont la piste source était inaccessible (HTTP 403).
 
 ## Vérification
 

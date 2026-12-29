@@ -26,7 +26,7 @@ test('Sélection de voix et devis bilingue', async ({ page }) => {
   await page.goto('/fr/voix-off-postproduction')
   const voices = page.locator('#voices')
   await voices.getByRole('searchbox').fill('raquel')
-  await voices.getByRole('button', { name: /Raquel/ }).click()
+  await voices.getByRole('button', { name: /Ajouter ou retirer.*Raquel/ }).click()
   await voices.getByLabel('Langue souhaitée').selectOption('uk')
   await voices.getByLabel('Type de voix').selectOption('female')
   await voices.getByRole('link', { name: /Demander un devis/ }).click()

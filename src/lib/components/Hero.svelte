@@ -10,7 +10,7 @@
   let slide = $state(0)
   const photo = $derived(index === 0
     ? slides[slide]
-    : ['', 'console', 'film', 'cours'][index])
+    : 'cours')
 </script>
 <section class={[
   'hero relative isolate overflow-hidden bg-neutral text-base-content',
@@ -36,19 +36,13 @@
           ? 'text-[clamp(1.8125rem,10vw,6rem)] md:text-[clamp(3.375rem,6.42vw,6rem)]'
           : 'text-[clamp(1.875rem,9vw,4.75rem)] md:text-[clamp(3rem,5vw,4.75rem)]',
       ]}>{#if !index}<span class='sr-only'>Studio Produc’son — </span>{/if}
-        {#if !index}{t('intro')}<br />{t('signature')}{:else if index === 2}{t('voice')} &<br />{t('post')}{:else}{t(`nav${index}`)}{/if}<em class='text-primary not-italic'>.</em>
+        {#if !index}{t('intro')}<br />{t('signature')}{:else}{t(`nav${index}`)}{/if}<em class='text-primary not-italic'>.</em>
       </h1>
       <p class='mt-6 mb-8 max-w-lg text-base-content/90 md:text-lg'>{t(`desc${index}`)}</p>
       <div class='flex flex-wrap gap-4'>
         {#if index === 0}
           <Button to={href(4)} label={t('project')} />
           <Button to='#spaces' label={t('visit')} secondary down />
-        {:else if index === 1}
-          <Button to={quote('recording')} label={t('estimate')} />
-          <Button to='#rates' label={t('pricing')} secondary down />
-        {:else if index === 2}
-          <Button to='#voices' label={t('cast')} down />
-          <Button to={quote('voice')} label={t('estimate')} secondary />
         {:else}
           <Button to='#courses' label={t('seeCourses')} down />
           <Button to={quote('training')} label={t('info')} secondary />

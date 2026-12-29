@@ -1,8 +1,7 @@
 <script lang='ts'>
   import Button from '#lib/components/Button.svelte'
-  import Catalogue from '#lib/components/Catalogue.svelte'
-  import Credits from '#lib/components/Credits.svelte'
   import Inventory from '#lib/components/Inventory.svelte'
+  import Releases from '#lib/components/Releases.svelte'
   import Rooms from '#lib/components/Rooms.svelte'
   import Section from '#lib/components/Section.svelte'
   import { quote, t } from '#lib/i18n.js'
@@ -23,6 +22,7 @@
       : id}`}>{t(id)} ↓</a>
   {/each}
 </div>
+<Releases />
 <Section label={t('rates')} title={t('rate')} tone='ivory' id='rates'>
   <div class='flex flex-wrap items-center gap-4'><p class='grow'>{t('extra')}</p><Button to={quote('recording')} label={t('estimate')} /></div>
 </Section>
@@ -33,7 +33,7 @@
   <p class='mt-8'>{t('rent')}</p>
 </Section>
 <Rooms />
-<Credits />
+
 <Section id='gallery' label='Studio Produc’son' title={t('gallery')}>
   <div class='grid grid-cols-2 gap-3 md:grid-cols-4'>
     {#each [
@@ -59,4 +59,3 @@
   <form method='dialog' class='modal-backdrop'><button>{t('close')}</button></form>
 </dialog>
 <Inventory />
-<Catalogue mode='featured' />
