@@ -1,18 +1,27 @@
 # Studio Produc’son
 
-Base SvelteKit 3, Svelte 5 et TypeScript strict. L’accueil provisoire utilise une photo de la régie et un lien de contact par e-mail. Les autres rubriques et l’envoi SMTP restent à développer.
+Site bilingue du Studio Produc’son à Toulouse. SvelteKit 3 rend les cinq rubriques côté serveur. Les pages sont dans `src/routes` et leurs composants partagés dans `src/lib/components`. Les chemins localisés sont configurés dans `vite.config.ts` et la navigation est centralisée dans `src/lib/i18n.ts`.
 
 ## Démarrage
 
-Depuis ce dossier, avec Bun 1.4.5, exécuter `bun install --frozen-lockfile` puis `bun run dev`. Ouvrir l’adresse indiquée par Vite. Les versions française et anglaise se trouvent sous `/fr` et `/en`.
+Depuis ce dossier, avec Bun 1.4.5 et Node.js 24, exécuter `bun install --frozen-lockfile` puis `bun run dev`. Ouvrir l’adresse indiquée par Vite. Les versions française et anglaise se trouvent sous `/fr` et `/en`.
 
 ## Développement
 
 - Modifier les traductions dans `messages/`. Vite génère les fonctions Paraglide. La commande `bun run i18n` permet de préparer les types hors du serveur de développement.
-- Modifier le thème daisyUI et les polices Fontsource dans `src/routes/layout.css`. Le texte secondaire est assombri pour le contraste.
-- Placer les photos à optimiser dans `src/lib/assets/`. Le plugin Enhanced Images génère les formats adaptés.
+- Modifier le thème daisyUI et les polices Fontsource dans `src/routes/layout.css`.
+- Les photos WebP du studio sont dans `static/images/`. Les listes de matériel, de comédiens et de pistes sont dans `src/lib/data/`.
 - Réutiliser l’animation GSAP de `src/lib/animations/reveal.ts` avec `{@attach reveal}`.
-- Zod, Superforms et Nodemailer sont installés pour le futur formulaire. Conserver les identifiants SMTP côté serveur.
+
+## Contact
+
+La page Contact ouvre la messagerie du visiteur avec un lien `mailto:`. Les liens de devis préremplissent le sujet et le détail de la demande à partir du catalogue. Le visiteur choisit quand envoyer le message. L’adresse se configure dans `src/lib/studio.ts`.
+
+## Avant publication
+
+- Confirmer les tarifs, le supplément de 10 €, les surfaces des salles et les légendes des photos avec le studio.
+- Compléter les mentions légales et la politique de confidentialité dans les deux langues. Vérifier les droits des médias.
+- Pour chaque extrait autorisé, placer le fichier dans `static/audio/` et associer son identifiant à son chemin dans `src/lib/data/audio.json`, par exemple `{"v01":"/audio/v01.mp3"}`. Vérifier les identifiants dans `voices.json` et `tracks.json`. La clé `music` désigne le portfolio musical. Les références sans audio proposent une demande d’extrait.
 
 ## Vérification
 

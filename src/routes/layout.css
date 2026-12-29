@@ -4,6 +4,7 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 @theme {
+  --color-muted: #a8a8a8;
   --font-display: 'Space Grotesk Variable', sans-serif;
   --font-sans: 'Inter Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
@@ -14,19 +15,18 @@
 }
 
 @plugin 'daisyui/theme' {
-  name: "producson";
+  name: 'producson';
   default: true;
   prefersdark: false;
-  color-scheme: light;
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(98% 0 0);
-  --color-base-300: oklch(95% 0 0);
-  --color-base-content: oklch(21% 0.006 285.885);
-  --color-primary: oklch(45% 0.24 277.023);
-  --color-primary-content: oklch(93% 0.034 272.788);
-  --color-secondary: oklch(65% 0.241 354.308);
-  /* Texte sombre pour garder le contraste sur fond rose. */
-  --color-secondary-content: oklch(14% 0.005 285.823);
+  color-scheme: dark;
+  --color-base-100: #101010;
+  --color-base-200: #1c1c1c;
+  --color-base-300: #303030;
+  --color-base-content: #f5f3ee;
+  --color-primary: #ff6b35;
+  --color-primary-content: #101010;
+  --color-secondary: #d6bfa5;
+  --color-secondary-content: #101010;
   --color-accent: oklch(77% 0.152 181.912);
   --color-accent-content: oklch(38% 0.063 188.416);
   --color-neutral: oklch(14% 0.005 285.823);
@@ -45,6 +45,6 @@
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
-  --depth: 1;
+  --depth: 0;
   --noise: 0;
 }

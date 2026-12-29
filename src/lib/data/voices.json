@@ -1,0 +1,362 @@
+[
+  {
+    "id": "v01",
+    "name": "Raquel",
+    "photo": "portrait-1",
+    "language": null
+  },
+  {
+    "id": "v02",
+    "name": "Phil",
+    "photo": "portrait-2",
+    "language": null
+  },
+  {
+    "id": "v03",
+    "name": "Patrick",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v04",
+    "name": "Olivier-Clément",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v05",
+    "name": "Olivier",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v06",
+    "name": "Nathalie",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v07",
+    "name": "Natacha",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v08",
+    "name": "Mallorie",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v09",
+    "name": "Lucie",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v10",
+    "name": "Lucile",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v11",
+    "name": "Lou",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v12",
+    "name": "Liya",
+    "photo": null,
+    "language": "ru"
+  },
+  {
+    "id": "v13",
+    "name": "Laurence",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v14",
+    "name": "Laura",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v15",
+    "name": "Kristina",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v16",
+    "name": "Anne",
+    "photo": "portrait-16",
+    "language": null
+  },
+  {
+    "id": "v17",
+    "name": "Andrew",
+    "photo": "portrait-17",
+    "language": null
+  },
+  {
+    "id": "v18",
+    "name": "Yasmine",
+    "photo": "portrait-18",
+    "language": null
+  },
+  {
+    "id": "v19",
+    "name": "Amandine",
+    "photo": "portrait-19",
+    "language": null
+  },
+  {
+    "id": "v20",
+    "name": "Véronique",
+    "photo": "portrait-20",
+    "language": null
+  },
+  {
+    "id": "v21",
+    "name": "Vanessa",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v22",
+    "name": "Tim",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v23",
+    "name": "Sophie",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v24",
+    "name": "Séverine",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v25",
+    "name": "Thomas",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v26",
+    "name": "Sébastien",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v27",
+    "name": "Sarah",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v28",
+    "name": "Samuel",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v29",
+    "name": "Régis",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v30",
+    "name": "Richard",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v31",
+    "name": "Karolina",
+    "photo": "portrait-31",
+    "language": null
+  },
+  {
+    "id": "v32",
+    "name": "Juliette",
+    "photo": "portrait-32",
+    "language": null
+  },
+  {
+    "id": "v33",
+    "name": "Jonathan",
+    "photo": "portrait-33",
+    "language": null
+  },
+  {
+    "id": "v34",
+    "name": "John",
+    "photo": "portrait-34",
+    "language": null
+  },
+  {
+    "id": "v35",
+    "name": "Jean-Paul",
+    "photo": "portrait-35",
+    "language": null
+  },
+  {
+    "id": "v36",
+    "name": "Irla",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v37",
+    "name": "Laura",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v38",
+    "name": "Gaelle",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v39",
+    "name": "Georges",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v40",
+    "name": "Franck",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v41",
+    "name": "Frédéric",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v42",
+    "name": "Eva",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v43",
+    "name": "Ester",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v44",
+    "name": "Emmanuelle",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v45",
+    "name": "Emilie",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v46",
+    "name": "Elsa",
+    "photo": "portrait-46",
+    "language": null
+  },
+  {
+    "id": "v47",
+    "name": "Christophe",
+    "photo": "portrait-47",
+    "language": null
+  },
+  {
+    "id": "v48",
+    "name": "Cyril",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v49",
+    "name": "Delphine",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v50",
+    "name": "Clémence",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v51",
+    "name": "Clare",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v52",
+    "name": "Claire",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v53",
+    "name": "Christian",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v54",
+    "name": "Chloé",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v55",
+    "name": "Catherine",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v56",
+    "name": "Elsa",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v57",
+    "name": "Audrey",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v58",
+    "name": "Carmelo",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v59",
+    "name": "Anso",
+    "photo": null,
+    "language": null
+  },
+  {
+    "id": "v60",
+    "name": "Bruno",
+    "photo": null,
+    "language": null
+  }
+]

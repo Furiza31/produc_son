@@ -26,6 +26,17 @@ export default defineConfig({
       outdir: './src/lib/paraglide',
       strategy: ['url', 'baseLocale'],
       urlPatterns: [
+        ...[
+          ['musique', 'music'],
+          ['voix-off-postproduction', 'voice-over-post-production'],
+          ['formations', 'training'],
+        ].map(([fr, en]) => ({
+          pattern: `/${fr}`,
+          localized: [
+            ['fr', `/fr/${fr}`],
+            ['en', `/en/${en}`],
+          ] as [['fr', string], ['en', string]],
+        })),
         {
           pattern: '/:path(.*)?',
           localized: [
