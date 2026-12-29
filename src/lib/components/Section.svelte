@@ -7,8 +7,8 @@
   compact ? 'pt-5 pb-12' : 'py-16 lg:py-24',
   { 'bg-base-200': tone === 'panel', 'bg-base-content text-base-100': tone === 'ivory' },
 ]}>
-  <div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%]'>
-    <div {@attach reveal}>
+  <div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%]' {@attach reveal}>
+    <div>
       {#if !compact}<p class={[
         'mb-5 flex items-center gap-3 font-mono text-xs tracking-widest uppercase before:h-0.5 before:w-7 before:bg-primary',
         tone === 'ivory'

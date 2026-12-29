@@ -1,6 +1,7 @@
 <script lang='ts'>
   import type { LayoutProps } from './$types'
   import { page } from '$app/state'
+  import favicon from '#lib/assets/favicon.svg?no-inline'
   import Footer from '#lib/components/Footer.svelte'
   import Header from '#lib/components/Header.svelte'
   import Hero from '#lib/components/Hero.svelte'
@@ -13,7 +14,8 @@
   const index = $derived(paths.indexOf(page.route.id ?? ''))
 </script>
 <svelte:head>
-  <link rel='icon' href='/mark.svg' />
+  <link rel='icon' href='/favicon.ico' sizes='64x64' />
+  <link rel='icon' href={favicon} type='image/svg+xml' sizes='any' />
   {#if index >= 0}
     <title>{t(`nav${index}`)} — Studio Produc’son · Toulouse</title>
     <meta name='description' content={t(`desc${index}`)} />

@@ -9,7 +9,7 @@
   import { href, t } from '#lib/i18n.js'
 </script>
 <div class='bg-base-200'>
-  <dl class='stats mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] grid grid-flow-row grid-cols-2 gap-y-8 py-10 lg:grid-cols-4 lg:py-12'>
+  <dl class='stats mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] grid grid-flow-row grid-cols-2 gap-y-8 py-10 lg:grid-cols-4 lg:py-12' {@attach reveal}>
     {#each [
       t('years'),
       '100 m²',
@@ -22,7 +22,7 @@
 </div>
 <Section label={t('services')} title={t('work')}>
   {#each ['console', 'film', 'cours'] as image, i (i)}
-    <a class='group relative grid items-center gap-5 border-t border-base-300 py-7 hover:text-accent md:grid-cols-[34%_1fr_auto] md:gap-12' href={resolve((href(i + 1)) as Path)} {@attach reveal}>
+    <a class='group relative grid items-center gap-5 border-t border-base-300 py-7 hover:text-accent md:grid-cols-[34%_1fr_auto] md:gap-12' href={resolve((href(i + 1)) as Path)}>
       <figure class='aspect-2/1'><img class='size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105' loading='lazy' src={`/images/${image}.webp`} alt={t(image)} /></figure>
       <div><small class='font-mono text-accent'>0{i + 1}</small><h3>{t(`nav${i + 1}`)}</h3><p>{t(`service${i + 1}`)}</p></div>
       <span class='text-3xl text-accent max-md:absolute max-md:top-7 max-md:right-0 max-md:bg-base-100 max-md:px-3' aria-hidden='true'>↗</span>
