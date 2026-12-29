@@ -33,14 +33,14 @@
     ]} id='nav' aria-label={t('menu')}>
       <ul class='menu w-full px-5 py-4 text-[15px] font-medium xl:menu-horizontal xl:p-0'>
         {#each [0, 1, 2, 3, 4] as n (n)}
-          <li><a class='min-h-11 hover:text-primary aria-[current=page]:text-primary' href={resolve((href(n)) as Path)} aria-current={index === n
+          <li><a class='min-h-11 hover:text-accent aria-[current=page]:text-accent' href={resolve((href(n)) as Path)} aria-current={index === n
             ? 'page'
             : undefined} onclick={() => open = false}>{t(`nav${n}`)}</a></li>
         {/each}
       </ul>
     </nav>
     <div class='flex items-center gap-2 md:gap-5'>
-      <a class='inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-secondary uppercase hover:text-primary' lang={other} hreflang={other} aria-label={t('language')}
+      <a class='inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-secondary uppercase hover:text-accent' lang={other} hreflang={other} aria-label={t('language')}
          data-sveltekit-reload href={resolve((urlFor(other, index) + page.url.search + page.url.hash) as Path)}
       >
         {t('language')}

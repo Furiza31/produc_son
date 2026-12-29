@@ -27,7 +27,7 @@
       <option value="">{t('allGenres')}</option>
       {#each genres as key (key)}<option value={key}>{t(key)}</option>{/each}
     </select>
-    <button class='btn btn-outline h-12 aria-pressed:text-primary' aria-pressed={listenable} onclick={() => listenable = !listenable}>{t('listenNow')}</button>
+    <button class='btn btn-outline h-12 aria-pressed:text-accent' aria-pressed={listenable} onclick={() => listenable = !listenable}>{t('listenNow')}</button>
   </div>
   <div class='mb-5 flex items-center gap-3 font-mono text-xs text-secondary' aria-live='polite'>
     {hits.length} {t('musicCount')} · {hits.filter(item => item.src).length} {t('samples')} <span class='h-px flex-1 bg-base-300'></span>

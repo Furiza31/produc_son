@@ -18,7 +18,7 @@
   }
 </script>
 
-<article class={['card group min-w-0 gap-3', current && 'text-primary']}>
+<article class={['card group min-w-0 gap-3', current && 'text-accent']}>
   <div class={[
     'relative overflow-hidden rounded-box bg-base-300',
     onFavorite ? 'aspect-[1.32]' : 'aspect-square',
@@ -31,7 +31,7 @@
     {/if}
     <div class='absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent'></div>
     {#if onFavorite}
-      <button class='btn btn-circle btn-sm absolute top-2 right-2 size-9 border-0 bg-black/65 text-white hover:bg-black aria-pressed:text-primary' aria-label={`${t('choose')} · ${item.name}`} aria-pressed={favorite} onclick={onFavorite}>
+      <button class='btn btn-circle btn-sm absolute top-2 right-2 size-9 border-0 bg-black/65 text-white hover:bg-black aria-pressed:text-accent' aria-label={`${t('choose')} · ${item.name}`} aria-pressed={favorite} onclick={onFavorite}>
         <Heart size={17} fill={favorite ? 'currentColor' : 'none'} />
       </button>
     {/if}
@@ -39,7 +39,7 @@
       <div class='absolute right-2 bottom-2'><PlayButton item={sample} {queue} /></div>
       {#if sample.duration}<span class='absolute bottom-3 left-3 font-mono text-xs text-white'>{formatTime(sample.duration)}</span>{/if}
     {:else}
-      <a class='absolute inset-x-0 bottom-0 flex min-h-11 items-center justify-between bg-black/60 px-3 text-xs text-white hover:text-primary' href={resolve(quote(onFavorite ? 'voice' : 'recording', item.id) as Path)}>{t('onRequest')} ↗</a>
+      <a class='absolute inset-x-0 bottom-0 flex min-h-11 items-center justify-between bg-black/60 px-3 text-xs text-white hover:text-accent' href={resolve(quote(onFavorite ? 'voice' : 'recording', item.id) as Path)}>{t('onRequest')} ↗</a>
     {/if}
   </div>
   <div class='min-w-0'>

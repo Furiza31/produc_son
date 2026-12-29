@@ -15,7 +15,7 @@
     <figure class='aspect-[1.55]'>{#key selected}<img class='size-full object-cover' loading='lazy' src={`/images/${rooms[selected][0]}.webp`} alt={t(rooms[selected][0])} />{/key}</figure>
     <div>
       {#each rooms as room, i (i)}
-        <button class='btn btn-ghost h-auto w-full justify-between rounded-none border-x-0 border-t border-b-0 border-base-content/20 px-0 py-5 font-display text-xl tracking-tight hover:text-primary aria-pressed:text-primary lg:text-2xl' aria-pressed={i === selected} onclick={() => selected = i}>
+        <button class='btn btn-ghost h-auto w-full justify-between rounded-none border-x-0 border-t border-b-0 border-base-content/20 px-0 py-5 font-display text-xl tracking-tight hover:text-accent aria-pressed:text-accent lg:text-2xl' aria-pressed={i === selected} onclick={() => selected = i}>
           {[
             'Studio A',
             'Studio B',

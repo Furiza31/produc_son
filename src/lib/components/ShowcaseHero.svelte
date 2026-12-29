@@ -45,7 +45,7 @@
     <div class='max-w-xl' {@attach reveal}>
       <p class='mb-3 flex items-center gap-3 font-mono text-xs tracking-widest uppercase'><span class='size-2 rounded-full bg-primary ring-4 ring-primary/15'></span>Studio Produc’son · Toulouse</p>
       <h1 class='font-display text-[clamp(2rem,7vw,4rem)] leading-none font-bold tracking-tighter'>
-        {#if voice}{t('voice')} &<br />{t('post')}{:else}{t('nav1')}{/if}<span class='text-primary'>.</span>
+        {#if voice}{t('voice')} &<br />{t('post')}{:else}{t('nav1')}{/if}<span class='text-accent'>.</span>
       </h1>
       <div class='mt-5 flex flex-wrap gap-3 max-sm:[&_a]:w-auto max-sm:[&_a]:px-3 max-sm:[&_a]:gap-1 max-sm:[&_a]:text-xs max-sm:[&_a]:min-h-11 max-sm:[&_svg]:hidden'>
         <Button to={voice ? '#voices' : '#featured'} label={t(voice ? 'cast' : 'listenMusic')} down />

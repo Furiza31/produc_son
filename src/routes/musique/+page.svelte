@@ -9,7 +9,7 @@
   let dialog: HTMLDialogElement
   let photo = $state('piano')
 </script>
-<div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] flex flex-wrap gap-x-6 gap-y-2 py-5 text-sm font-medium [&_a]:hover:text-primary'>
+<div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] flex flex-wrap gap-x-6 gap-y-2 py-5 text-sm font-medium [&_a]:hover:text-accent'>
   {#each [
     'rates',
     'spaces',
@@ -28,7 +28,7 @@
 </Section>
 <Section label='Production' title={t('stages')}>
   {#each ['recording', 'mixing', 'mastering'] as name, i (i)}
-    <div class='grid gap-4 border-t border-base-300 py-7 md:grid-cols-[2fr_3fr]'><h3><em class='mr-3 font-mono text-sm text-primary not-italic'>0{i + 1}</em> {t(name)}</h3><p>{t(`stage${i}`)}</p></div>
+    <div class='grid gap-4 border-t border-base-300 py-7 md:grid-cols-[2fr_3fr]'><h3><em class='mr-3 font-mono text-sm text-accent not-italic'>0{i + 1}</em> {t(name)}</h3><p>{t(`stage${i}`)}</p></div>
   {/each}
   <p class='mt-8'>{t('rent')}</p>
 </Section>

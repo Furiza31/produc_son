@@ -15,7 +15,7 @@
   </Section>
 {/if}
 <footer class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] border-t border-base-300 py-16 text-sm leading-7'>
-  <div class='footer gap-10 pb-12 md:grid-cols-[1.4fr_1fr_1fr] [&_a]:hover:text-primary'>
+  <div class='footer gap-10 pb-12 md:grid-cols-[1.4fr_1fr_1fr] [&_a]:hover:text-accent'>
     <div><Brand /><p class='my-5'>{t('footer')}</p>
       <div class='flex gap-5'><a href='https://www.instagram.com/producsonstudio/'>Instagram ↗</a><a href='https://www.youtube.com/@MrProducson'>YouTube ↗</a></div>
     </div>

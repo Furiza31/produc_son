@@ -13,7 +13,7 @@
         'mb-5 flex items-center gap-3 font-mono text-xs tracking-widest uppercase before:h-0.5 before:w-7 before:bg-primary',
         tone === 'ivory'
           ? 'text-base-100'
-          : 'text-primary',
+          : 'text-accent',
       ]}>{label}</p>{/if}
       {#if primary}
         <h1 class='mb-10 font-display text-4xl leading-tight font-bold tracking-tighter md:text-6xl lg:text-7xl'>{title}</h1>

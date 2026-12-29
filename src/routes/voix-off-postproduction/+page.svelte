@@ -4,7 +4,7 @@
   import Voices from '#lib/components/Voices.svelte'
   import { t } from '#lib/i18n.js'
 </script>
-<div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] flex flex-wrap gap-x-6 gap-y-2 py-5 text-sm font-medium [&_a]:hover:text-primary'>
+<div class='mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] flex flex-wrap gap-x-6 gap-y-2 py-5 text-sm font-medium [&_a]:hover:text-accent'>
   {#each ['voices', 'post', 'phone', 'library'] as id (id)}
     <a href={`#${id}`}>{t(id === 'voices'
       ? 'directory'

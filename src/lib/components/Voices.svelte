@@ -57,8 +57,8 @@
       {#each voiceLanguages as code (code)}<option value={code}>{t(code)}</option>{/each}
       <option value='unknown'>{t('unknown')}</option>
     </select>
-    <button class='btn btn-outline h-12 aria-pressed:text-primary' aria-pressed={listenable} onclick={() => listenable = !listenable}>{t('listenNow')}</button>
-    <button class='btn btn-outline h-12 aria-pressed:text-primary' aria-pressed={only} onclick={() => {
+    <button class='btn btn-outline h-12 aria-pressed:text-accent' aria-pressed={listenable} onclick={() => listenable = !listenable}>{t('listenNow')}</button>
+    <button class='btn btn-outline h-12 aria-pressed:text-accent' aria-pressed={only} onclick={() => {
       only = !only
       limit = 10
     }}><Heart size={16} fill={only ? 'currentColor' : 'none'} />{t('favorites')} ({favorites.length})</button>

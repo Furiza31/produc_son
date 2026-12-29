@@ -22,10 +22,10 @@
 </div>
 <Section label={t('services')} title={t('work')}>
   {#each ['console', 'film', 'cours'] as image, i (i)}
-    <a class='group relative grid items-center gap-5 border-t border-base-300 py-7 hover:text-primary md:grid-cols-[34%_1fr_auto] md:gap-12' href={resolve((href(i + 1)) as Path)} {@attach reveal}>
+    <a class='group relative grid items-center gap-5 border-t border-base-300 py-7 hover:text-accent md:grid-cols-[34%_1fr_auto] md:gap-12' href={resolve((href(i + 1)) as Path)} {@attach reveal}>
       <figure class='aspect-2/1'><img class='size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105' loading='lazy' src={`/images/${image}.webp`} alt={t(image)} /></figure>
-      <div><small class='font-mono text-primary'>0{i + 1}</small><h3>{t(`nav${i + 1}`)}</h3><p>{t(`service${i + 1}`)}</p></div>
-      <span class='text-3xl text-primary max-md:absolute max-md:top-7 max-md:right-0 max-md:bg-base-100 max-md:px-3' aria-hidden='true'>↗</span>
+      <div><small class='font-mono text-accent'>0{i + 1}</small><h3>{t(`nav${i + 1}`)}</h3><p>{t(`service${i + 1}`)}</p></div>
+      <span class='text-3xl text-accent max-md:absolute max-md:top-7 max-md:right-0 max-md:bg-base-100 max-md:px-3' aria-hidden='true'>↗</span>
     </a>
   {/each}
 </Section>

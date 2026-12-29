@@ -34,11 +34,13 @@
         <Mail size={18} />{recipient}
       </a>
       <p>{t('metro')}</p>
-      <div class='flex flex-wrap gap-5 text-sm [&_a]:hover:text-primary'>
-        <a href='https://maps.google.com/maps?ll=43.574535,1.457872&z=15&t=m&mapclient=apiv3'>{t('map')} ↗</a>
-        <a href='https://www.google.com/maps/dir/?api=1&destination=4%20Rue%20des%20Libellules%2C%2031400%20Toulouse%2C%20France'>{t('directions')} ↗</a>
+      <div class='flex flex-wrap gap-5 text-sm [&_a]:hover:text-accent'>
+        <a href='https://maps.google.com/maps?ll=43.574535,1.457872&z=15&t=m&mapclient=apiv3' target='_blank'>{t('map')} ↗</a>
+        <a href='https://www.google.com/maps/dir/?api=1&destination=4%20Rue%20des%20Libellules%2C%2031400%20Toulouse%2C%20France' target='_blank'>{t('directions')} ↗</a>
       </div>
     </div>
-    <img class='aspect-4/3 w-full rounded-box object-cover' src='/images/entree.webp' alt={t('entree')} />
+    <div class='aspect-1868/841 overflow-hidden rounded-box'>
+      <img class='w-full origin-top-left scale-[1.03]' src='/images/entree.webp' alt={t('entree')} />
+    </div>
   </div>
 </Section>
