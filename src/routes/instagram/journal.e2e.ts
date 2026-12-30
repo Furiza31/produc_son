@@ -58,3 +58,15 @@ test('Le journal signale une panne et recharge les médias depuis Instagram', as
   await page.getByRole('combobox').selectOption('2024')
   await expect(cards).toHaveCount(1)
 })
+
+test('Les squelettes du journal disparaissent même en cas de panne', async ({ page }) => {
+  const pending = page.waitForRequest('**/instagram/feed?*')
+  await page.route('**/instagram/feed?*', async (route) => {
+    await expect(page.locator('main div.skeleton.aspect-square')).toHaveCount(3)
+    await route.fulfill({ status: 503 })
+  })
+  await page.goto('/fr/instagram')
+  await pending
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.locator('main div.skeleton')).toHaveCount(0)
+})

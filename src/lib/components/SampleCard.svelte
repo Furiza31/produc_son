@@ -6,6 +6,7 @@
   import Heart from '@lucide/svelte/icons/heart'
   import { getContext } from 'svelte'
   import { formatTime } from '#lib/catalog.js'
+  import Photo from '#lib/components/Photo.svelte'
   import { quote, t } from '#lib/i18n.js'
   import PlayButton from './PlayButton.svelte'
 
@@ -25,7 +26,7 @@
     current && 'ring-2 ring-primary',
   ]}>
     {#if item.photo}
-      <img class='size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105' src={`/images/${item.photo}.webp`} loading='lazy' alt={item.name} />
+      <Photo class='size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105' src={`/images/${item.photo}.webp`} loading='lazy' alt={item.name} />
     {:else}
       <Disc class='m-auto size-full p-5 text-secondary/60' strokeWidth={0.7} />
     {/if}

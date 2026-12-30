@@ -1,7 +1,9 @@
 <script lang='ts'>
   import Button from '#lib/components/Button.svelte'
+  import Photo from '#lib/components/Photo.svelte'
   import Section from '#lib/components/Section.svelte'
   import { quote, t } from '#lib/i18n.js'
+  import { photoSet } from '#lib/images.js'
 
   const rates = [
     'Unknown',
@@ -46,7 +48,7 @@
 </Section>
 <Section label={t('training')} title={t('custom')} tone='panel'>
   <div class='grid md:grid-cols-2 gap-10 items-center'>
-    <figure><img loading='lazy' src='/images/mix.webp' alt={t('mix')} /></figure>
+    <figure><Photo width='1009' height='412' loading='lazy' decoding='async' srcset={photoSet('mix')} sizes='(min-width: 768px) min(45vw, 620px), 100vw' src='/images/mix.webp' alt={t('mix')} /></figure>
     <div><p class='mb-6'>{t('customCopy')}</p><Button to={quote('training', 'custom')} label={t('info')} /></div>
   </div>
 </Section>

@@ -10,3 +10,6 @@
 src/lib/paraglide/**
 **/*.e2e.ts
 **/.env*
+
+!scripts/images.ts
+static/resized/**

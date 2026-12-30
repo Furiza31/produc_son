@@ -8,11 +8,14 @@
   import Play from '@lucide/svelte/icons/play'
   import X from '@lucide/svelte/icons/x'
   import { onMount } from 'svelte'
+  import Photo from '#lib/components/Photo.svelte'
   import { lang, t } from '#lib/i18n.js'
+  import { photoSet } from '#lib/images.js'
 
   type Post = Awaited<ReturnType<typeof feed>>[number]
   let entries = $state.raw<Post[]>([])
   let loading = $state(true)
+  let refreshing = $state(false)
   let retry = $state<number | null>(null)
   let more = $state(false)
   let page = 0
@@ -48,6 +51,7 @@
   }
 
   async function load(n: number, refresh = false) {
+    refreshing = refresh && entries.length > 0
     loading = true
     retry = null
     try {
@@ -132,7 +136,7 @@
     </div>
     <div aria-hidden='true' class='relative mx-auto aspect-[1.8] w-[85%] max-w-md'>
       {#each ['CyP434yIWuH', 'DZDW_lxjK1k', 'DaNpiI9sPv_'] as code, i (code)}
-        <img alt='' src={`/instagram/${code}-0.webp`} class={[
+        <Photo alt='' src={`/instagram/${code}-0.webp`} srcset={photoSet(`${code}-0`)} sizes='min(34vw, 180px)' class={[
           'absolute top-0 h-full w-[40%] rounded-box border-4 border-base-content object-cover shadow-xl',
           ['left-0 -rotate-12', 'left-[30%] z-10 -translate-y-2 rotate-2', 'right-0 rotate-12'][i],
         ]} />
@@ -160,7 +164,7 @@
             {#if broken.includes(post.media[0].image)}
               <span class='grid h-full place-items-center p-5 text-center text-secondary'>{t('igMissing')}</span>
             {:else}
-              <img referrerpolicy='no-referrer' src={post.media[0].image} onerror={() => broken.push(post.media[0].image)} alt='' loading={i < 3
+              <Photo referrerpolicy='no-referrer' decoding='async' src={post.media[0].image} onerror={() => broken.push(post.media[0].image)} alt='' loading={i < 3
                 ? 'eager'
                 : 'lazy'} class='size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105' />
             {/if}
@@ -184,8 +188,19 @@
       {/each}
     </div>
   {/if}
+  {#if loading && !refreshing}
+    <div aria-hidden='true' class='mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 noscript:hidden'>
+      {#each [0, 1, 2] as i (i)}
+        <div>
+          <div class='skeleton aspect-square w-full motion-reduce:animate-none'></div>
+          <div class='skeleton mt-4 h-4 w-1/3 motion-reduce:animate-none'></div>
+          <div class='skeleton mt-3 h-5 w-3/4 motion-reduce:animate-none'></div>
+        </div>
+      {/each}
+    </div>
+  {/if}
   <div class='mt-8 text-center' aria-live='polite'>
-    {#if loading}
+    {#if loading && !refreshing}
       <p class='text-secondary'>{t('igLoading')}</p>
     {:else if retry !== null}
       <div role='alert' class='alert alert-soft alert-warning justify-center'>
@@ -193,7 +208,7 @@
         <button class='btn btn-outline' onclick={() => load(retry ?? 0, retry === 0)}>{t('igRetry')}</button>
       </div>
     {:else if more}
-      <button class='btn btn-outline' onclick={() => load(page + 1)}>{t('igOlder')}</button>
+      <button class='btn btn-outline' disabled={loading} onclick={() => load(page + 1)}>{t('igOlder')}</button>
     {/if}
   </div>
   <noscript><p class='text-center'>{t('igUnavailable')}</p></noscript>
@@ -220,7 +235,7 @@
               <!-- svelte-ignore a11y_media_has_caption (Original Instagram clips have no separate subtitle track.) -->
               <video controls playsinline preload='metadata' class='size-full object-contain' poster={media.image} src={media.video} onerror={() => broken.push(media.video ?? media.image)}></video>
             {:else}
-              <img referrerpolicy='no-referrer' src={media.image} onerror={() => broken.push(media.image)} alt={current.caption || t('igPost')} class='size-full object-contain' />
+              <Photo referrerpolicy='no-referrer' decoding='async' src={media.image} onerror={() => broken.push(media.image)} alt={current.caption || t('igPost')} class='size-full object-contain' />
             {/if}
           {/key}
           {#if current.media.length > 1}

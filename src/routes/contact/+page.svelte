@@ -3,10 +3,11 @@
   import { enhance } from '$app/forms'
   import { page } from '$app/state'
   import Mail from '@lucide/svelte/icons/mail'
-  import { fromAction } from 'svelte/attachments'
   import { describeRequest, topics } from '#lib/catalog.js'
+  import Photo from '#lib/components/Photo.svelte'
   import Section from '#lib/components/Section.svelte'
   import { t } from '#lib/i18n.js'
+  import { photoSet } from '#lib/images.js'
   import { recipient } from '#lib/studio.js'
 
   const { form, data }: PageProps = $props()
@@ -28,7 +29,7 @@
       {#if form?.sent}
         <p class='border-l-4 border-success p-5' role='status'>{t('sent')}</p>
       {:else}
-        <form method='POST' oninput={() => edited = true} class='grid gap-5 rounded-box bg-base-200 p-5 text-base sm:grid-cols-2 md:p-8' {@attach fromAction(enhance, () => () => {
+        <form method='POST' oninput={() => edited = true} class='grid gap-5 rounded-box bg-base-200 p-5 text-base sm:grid-cols-2 md:p-8' {@attach enhance(() => {
         sending = true
         return async ({ update }) => {
           sending = false
@@ -98,7 +99,7 @@
         <a href='https://www.google.com/maps/dir/?api=1&destination=4%20Rue%20des%20Libellules%2C%2031400%20Toulouse%2C%20France' target='_blank'>{t('directions')} ↗</a>
       </div>
       <div class='aspect-1868/841 overflow-hidden rounded-box'>
-        <img class='w-full origin-top-left scale-[1.03]' src='/images/entree.webp' alt={t('entree')} />
+        <Photo class='w-full origin-top-left scale-[1.03]' loading='lazy' decoding='async' width='1920' height='1080' srcset={photoSet('entree')} sizes='(min-width: 1024px) min(40vw, 556px), 100vw' src='/images/entree.webp' alt={t('entree')} />
       </div>
     </div>
   </div>

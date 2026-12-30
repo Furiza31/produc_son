@@ -2,6 +2,7 @@
   import type { Path } from '$app/types'
   import { resolve } from '$app/paths'
   import { entries, filterEntries } from '#lib/catalog.js'
+  import Photo from '#lib/components/Photo.svelte'
   import { href, quote, t } from '#lib/i18n.js'
   import Button from './Button.svelte'
   import PlayButton from './PlayButton.svelte'
@@ -45,7 +46,7 @@
           ? 'bg-base-100'
           : 'bg-base-200',
       ]}>
-        {#if item.photo}<img class='size-14 rounded-field object-cover' loading='lazy' src={`/images/${item.photo}.webp`} alt="" />{/if}
+        {#if item.photo}<Photo class='size-14 rounded-field object-cover' loading='lazy' src={`/images/${item.photo}.webp`} alt="" />{/if}
         <div class='min-w-0 flex-1'>
           <strong class='block font-display text-base wrap-anywhere'>{item.name}</strong>
           {#if mode === 'featured' && item.label}<span class='text-sm text-secondary'>{t(item.label)}</span>{/if}

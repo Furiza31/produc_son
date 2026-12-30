@@ -1,6 +1,7 @@
 <script lang='ts'>
   import { reveal } from '#lib/animations/reveal.js'
   import { artists, releases } from '#lib/catalog.js'
+  import Photo from '#lib/components/Photo.svelte'
   import { quote, t } from '#lib/i18n.js'
   import Button from './Button.svelte'
 
@@ -38,7 +39,7 @@
 <section class='relative isolate overflow-hidden border-b border-base-300 bg-base-200'>
   <div aria-hidden='true' class='absolute top-1/2 -right-8 -z-20 grid w-[115%] -translate-y-1/2 -rotate-9 grid-cols-4 gap-2 opacity-70 sm:w-[85%] lg:w-[61%] lg:opacity-95'>
     {#each mosaic as id (id)}
-      <img alt="" class='aspect-square size-full rounded-box object-cover' src={`/images/${voice ? 'portrait' : 'album'}-${id}.webp`} />
+      <Photo alt="" class='aspect-square size-full rounded-box object-cover' src={`/images/${voice ? 'portrait' : 'album'}-${id}.webp`} />
     {/each}
   </div>
   <div class='absolute inset-0 -z-10 bg-linear-to-r from-base-100 via-base-100/85 to-base-100/40 md:via-base-100/75 md:to-transparent'></div>

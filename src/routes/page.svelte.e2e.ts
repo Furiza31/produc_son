@@ -203,3 +203,43 @@ test('Le diaporama avance automatiquement et respecte la pause et la réduction 
   await page.clock.fastForward(7000)
   await expect(photo).toHaveAttribute('src', '/images/console.webp')
 })
+
+test('Le diaporama charge les autres photos à la demande en mouvement réduit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const requests: string[] = []
+  page.on('request', request => requests.push(new URL(request.url()).pathname))
+  await page.goto('/fr')
+  await expect(page.locator('link[rel=preload][as=image]')).toHaveAttribute('href', '/images/micro.webp')
+  expect(requests.filter(path => path === '/images/micro.webp')).toHaveLength(1)
+  expect(requests).not.toContain('/images/session.webp')
+  expect(requests.some(path => path.endsWith('.mp3'))).toBe(false)
+  await page.getByRole('button', { name: 'Photo précédente' }).click()
+  await page.locator('main img[fetchpriority=high]').evaluate(img => (img as HTMLImageElement).decode())
+  expect(requests).toContain('/images/regie.webp')
+})
+
+test('Le bandeau et les studios affichent un squelette pendant le téléchargement', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const pending = Promise.withResolvers<void>()
+  await page.route(/\/(?:micro|studioA(?:-\d+)?)\.webp$/, async (route) => {
+    await pending.promise
+    await route.continue()
+  })
+  await page.goto('/fr', { waitUntil: 'domcontentloaded' })
+  const hero = page.locator('main img[fetchpriority=high]')
+  const studio = page.locator('#spaces img')
+  try {
+    await expect(hero).toHaveClass(/skeleton/)
+    await expect(hero).toHaveCSS('animation-name', 'none')
+    await studio.scrollIntoViewIfNeeded()
+    await expect(studio).toHaveClass(/skeleton/)
+    await expect(studio).not.toHaveCSS('background-image', 'none')
+  }
+  finally {
+    pending.resolve()
+  }
+  for (const image of [hero, studio]) {
+    await image.evaluate(img => (img as HTMLImageElement).decode())
+    await expect(image).not.toHaveClass(/skeleton/)
+  }
+})

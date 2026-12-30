@@ -5,12 +5,16 @@
   import Play from '@lucide/svelte/icons/play'
   import { MediaQuery } from 'svelte/reactivity'
   import { reveal } from '#lib/animations/reveal.js'
+  import Photo from '#lib/components/Photo.svelte'
   import { href, quote, t } from '#lib/i18n.js'
   import Button from './Button.svelte'
 
   const { index }: { index: number } = $props()
   const slides = ['micro', 'console', 'session', 'regie']
   let slide = $state(0)
+  let displayed = $state(0)
+  let prepared = $state<number>()
+  const ready = $state([true, false, false, false])
   const reduced = new MediaQuery('(prefers-reduced-motion: reduce)')
   let paused = $state(false)
   let visible = $state(false)
@@ -28,10 +32,24 @@
     if (!visible || hidden || paused || reduced.current)
       return
     const next = (slide + 1) % slides.length
-    const timer = setTimeout(() => slide = next, 6000)
-    return () => clearTimeout(timer)
+    const prepare = setTimeout(() => prepared = next, 4000)
+    const timer = setTimeout(select, 6000, next)
+    return () => {
+      clearTimeout(prepare)
+      clearTimeout(timer)
+    }
   })
+  function select(index: number) {
+    slide = index
+    if (ready[index])
+      displayed = index
+  }
 </script>
+<svelte:head>
+  <link rel='preload' as='image' fetchpriority='high' href={index === 0
+    ? '/images/micro.webp'
+    : '/images/cours.webp'} />
+</svelte:head>
 <svelte:document onvisibilitychange={() => hidden = document.hidden} />
 <section {@attach observe} class={[
   'hero relative isolate overflow-hidden bg-neutral text-base-content',
@@ -42,16 +60,22 @@
   {#each index === 0
     ? slides
     : ['cours'] as photo, i (photo)}
-    <img class={[
-      'absolute inset-0 size-full object-cover saturate-50 object-[68%_center] md:object-center',
-      i === slide
-        ? '-z-20 motion-safe:transition-opacity motion-safe:duration-1000'
-        : '-z-30 opacity-0 motion-safe:transition-opacity motion-safe:duration-0 motion-safe:delay-1000',
-    ]} src={`/images/${photo}.webp`} alt={i === slide
-      ? t(photo)
-      : ''} fetchpriority={i === slide
-      ? 'high'
-      : 'low'} />
+    {#if ready[i] || i === slide || i === prepared}
+      <Photo onload={() => {
+        ready[i] = true
+        if (i === slide)
+          displayed = i
+      }} class={[
+        'absolute inset-0 size-full object-cover saturate-50 object-[68%_center] md:object-center',
+        i === displayed
+          ? '-z-20 motion-safe:transition-opacity motion-safe:duration-1000'
+          : '-z-30 opacity-0 motion-safe:transition-opacity motion-safe:duration-0 motion-safe:delay-1000',
+      ]} src={`/images/${photo}.webp`} alt={i === slide
+        ? t(photo)
+        : ''} fetchpriority={i === slide
+        ? 'high'
+        : 'low'} />
+    {/if}
   {/each}
   <div class='hero-overlay absolute inset-0 -z-10 bg-transparent bg-linear-to-t from-black/95 via-black/65 to-black/15 md:bg-linear-to-r md:from-black/95 md:via-black/60 md:to-black/15'></div>
   {#if !index}
@@ -92,13 +116,13 @@
       <div class='mr-auto flex items-center gap-2 font-mono text-xs sm:gap-3 md:mr-3' aria-live={paused || reduced.current
         ? 'polite'
         : 'off'}><strong>0{slide + 1}</strong><progress aria-hidden='true' class='progress progress-primary h-0.5 w-10 min-[375px]:w-16 bg-base-content/40 sm:w-24' value={slide + 1} max={slides.length}></progress>0{slides.length}</div>
-      <button class='btn btn-circle btn-outline btn-lg border-base-content/60 bg-base-100/40 hover:bg-base-content hover:text-base-100' aria-label={t('prev')} onclick={() => slide = (slide + slides.length - 1) % slides.length}><ArrowLeft size={21} /></button>
+      <button class='btn btn-circle btn-outline btn-lg border-base-content/60 bg-base-100/40 hover:bg-base-content hover:text-base-100' aria-label={t('prev')} onclick={() => select((slide + slides.length - 1) % slides.length)}><ArrowLeft size={21} /></button>
       {#if !reduced.current}
         <button class='btn btn-circle btn-outline btn-lg border-base-content/60 bg-base-100/40 hover:bg-base-content hover:text-base-100' aria-label={t(paused ? 'resumeHero' : 'pauseHero')} onclick={() => paused = !paused}>
           {#if paused}<Play size={18} fill='currentColor' />{:else}<Pause size={18} fill='currentColor' />{/if}
         </button>
       {/if}
-      <button class='btn btn-circle btn-outline btn-lg border-base-content/60 bg-base-100/40 hover:bg-base-content hover:text-base-100' aria-label={t('next')} onclick={() => slide = (slide + 1) % slides.length}><ArrowRight size={21} /></button>
+      <button class='btn btn-circle btn-outline btn-lg border-base-content/60 bg-base-100/40 hover:bg-base-content hover:text-base-100' aria-label={t('next')} onclick={() => select((slide + 1) % slides.length)}><ArrowRight size={21} /></button>
     </div>
   {/if}
 </section>

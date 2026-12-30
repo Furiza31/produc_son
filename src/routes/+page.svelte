@@ -5,9 +5,11 @@
   import { artists } from '#lib/catalog.js'
   import Catalogue from '#lib/components/Catalogue.svelte'
   import Credits from '#lib/components/Credits.svelte'
+  import Photo from '#lib/components/Photo.svelte'
   import Rooms from '#lib/components/Rooms.svelte'
   import Section from '#lib/components/Section.svelte'
   import { href, t } from '#lib/i18n.js'
+  import { photoSet } from '#lib/images.js'
 </script>
 <div class='bg-base-200'>
   <dl class='stats mx-auto w-[calc(100%-2.5rem)] max-w-7xl md:w-[89%] grid grid-flow-row grid-cols-2 gap-y-5 py-6 lg:grid-cols-4 lg:py-8' {@attach reveal}>
@@ -26,7 +28,7 @@
   <div class='grid gap-5 md:grid-cols-3'>
     {#each ['console', 'film', 'cours'] as image, i (i)}
       <a class='group relative flex flex-col gap-4 hover:text-accent' href={resolve((href(i + 1)) as Path)}>
-        <figure class='aspect-2/1 max-md:aspect-[3/1]'><img class='size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105' loading='lazy' src={`/images/${image}.webp`} alt={t(image)} /></figure>
+        <figure class='aspect-2/1 max-md:aspect-[3/1]'><Photo class='size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105' loading='lazy' decoding='async' srcset={photoSet(image)} sizes='(min-width: 768px) min(30vw, 416px), 100vw' src={`/images/${image}.webp`} alt={t(image)} /></figure>
         <div><small class='font-mono text-accent'>{[
           t('rate'),
           `${artists.length} ${t('voiceCount')} · ${artists.flatMap(a => a.clips).length} ${t('samples')}`,
@@ -42,7 +44,7 @@
 <Rooms />
 <Section label={t('engineer')} title={t('team')}>
   <div class='grid items-center gap-8 md:grid-cols-2'>
-    <figure><img loading='lazy' class='w-full' width='1009' height='412' src='/images/cyril-chateau.webp' alt={t('teamPhoto')} /></figure>
+    <figure><Photo loading='lazy' decoding='async' srcset={photoSet('cyril-chateau')} sizes='(min-width: 768px) min(45vw, 624px), 100vw' class='w-full' width='1009' height='412' src='/images/cyril-chateau.webp' alt={t('teamPhoto')} /></figure>
     <div><h3>Cyril Chateau</h3><p class='mt-3 text-secondary'>{t('teamCopy')}</p></div>
   </div>
 </Section>

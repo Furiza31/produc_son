@@ -7,6 +7,7 @@
   import Play from '@lucide/svelte/icons/play'
   import { MediaQuery } from 'svelte/reactivity'
   import { releases } from '#lib/catalog.js'
+  import Photo from '#lib/components/Photo.svelte'
   import { href, t } from '#lib/i18n.js'
   import Section from './Section.svelte'
 
@@ -98,7 +99,7 @@
   >
     {#each strip as item, i (i)}
       <div class='carousel-item w-[clamp(9rem,16vw,13rem)] flex-col gap-3' aria-hidden={i >= covers.length}>
-        <img class='aspect-square w-full rounded-box bg-base-200 object-cover' loading='lazy' src={`/images/${item.photo}.webp`} alt="" />
+        <Photo class='aspect-square w-full rounded-box bg-base-200 object-cover' loading='lazy' src={`/images/${item.photo}.webp`} alt="" />
         <strong class='font-display leading-tight tracking-tight md:text-lg'>{item.name}</strong>
       </div>
     {/each}
