@@ -52,4 +52,3 @@
     <div><p class='mb-6'>{t('customCopy')}</p><Button to={quote('training', 'custom')} label={t('info')} /></div>
   </div>
 </Section>
-<Section label={t('training')} title={t('fund')}><p class='mb-6'>{t('fundCopy')}</p><Button to={quote('training')} label={t('seeSessions')} /></Section>
