@@ -42,13 +42,13 @@
 <Rooms />
 <Section label={t('engineer')} title={t('team')}>
   <div class='grid items-center gap-8 md:grid-cols-2'>
-    <figure><img loading='lazy' class='aspect-2/1 w-full object-cover' src='/images/regie.webp' alt={t('regie')} /></figure>
+    <figure><img loading='lazy' class='w-full' width='1009' height='412' src='/images/cyril-chateau.webp' alt={t('teamPhoto')} /></figure>
     <div><h3>Cyril Chateau</h3><p class='mt-3 text-secondary'>{t('teamCopy')}</p></div>
   </div>
 </Section>
 <Section label={t('news')} title={t('life')} tone='panel'>
   <div class='grid gap-8 md:grid-cols-3'>
-    <div><h3>{t('nav1')}</h3><p class='my-5'>{t('sessionNews')}</p><a href='https://www.instagram.com/producsonstudio/'>Instagram ↗</a></div>
+    <div><h3>{t('nav1')}</h3><p class='my-5'>{t('sessionNews')}</p><a class='link' href={resolve(href(5) as Path)}>{t('seeJournal')} →</a></div>
     <div><h3>{t('ads')}</h3><p class='my-5'>{t('adNews')}</p><a href={resolve((href(2, '#post')) as Path)}>{t('seePost')} ↗</a></div>
     <div><h3>{t('nav3')}</h3><p class='my-5'>{t('coursesCount')}</p><a href={resolve(href(4, '?topic=training') as Path)}>{t('seeSessions')} ↗</a></div>
   </div>

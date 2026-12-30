@@ -8,6 +8,7 @@ export const paths = [
   '/voix-off-postproduction',
   '/formations',
   '/contact',
+  '/instagram',
 ]
 export function urlFor(locale: 'fr' | 'en', index: number) {
   return localizeHref(paths[index], { locale }).replace(/\/$/, '')

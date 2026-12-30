@@ -61,3 +61,9 @@ Après clonage, `bun install --frozen-lockfile` active Husky via le script prepa
 Le workflow GitHub Actions de `.github/workflows/ci-cd.yml` exécute les contrôles, Playwright, la construction Docker et les vérifications HTTP sur chaque pull request et chaque push sur main ou sur un tag de version comme `v1.0.0`.
 
 Après validation, les pushs publient l’image testée dans GitHub Container Registry avec le tag `sha-<sha-complet>` et soit `latest` pour main, soit le tag de version. Les pull requests ne publient rien. Le workflow utilise le GITHUB_TOKEN fourni par GitHub avec le droit packages:write. La mise en service sur un hébergeur reste manuelle.
+
+## Journal Instagram
+
+À l’ouverture de la page, le navigateur demande les publications à SvelteKit. Le serveur lit les pages publiques intégrées d’Instagram et conserve les métadonnées en mémoire pendant 15 minutes. La galerie visible se rafraîchit toutes les 15 minutes. Les médias sont chargés directement par le navigateur depuis Instagram. Seules les trois photos fixes du bandeau sont incluses dans le site.
+
+Le profil intégré expose une sélection de publications récentes. Le bouton de chargement des publications antérieures utilise uniquement les identifiants et dates connus dans `src/lib/server/instagram-index.json`. Les légendes et les URL des médias sont récupérées en ligne. Si Instagram bloque les requêtes ou change le format de ses pages, la galerie affiche un message et propose de réessayer.

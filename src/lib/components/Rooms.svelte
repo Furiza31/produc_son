@@ -3,8 +3,8 @@
   import Section from './Section.svelte'
 
   const rooms = [
-    ['session', 64],
-    ['live', 25],
+    ['studioA', 64],
+    ['studioB', 25],
     ['micro', 10],
     ['regie', 25],
   ] as const

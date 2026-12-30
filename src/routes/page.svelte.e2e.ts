@@ -71,12 +71,24 @@ test('Visite des studios depuis la bannière', async ({ page }) => {
   await page.goto('/fr')
   await page.getByRole('link', { name: 'Découvrir le studio' }).click()
   await expect(page).toHaveURL(/#spaces$/)
+  await expect(page.locator('#spaces img')).toHaveAttribute('src', '/images/studioA.webp')
   const studio = page.getByRole('button', { name: /Studio B/ })
   await studio.click()
   await expect(studio).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('#spaces img')).toHaveAttribute('src', '/images/live.webp')
+  await expect(page.locator('#spaces img')).toHaveAttribute('src', '/images/studioB.webp')
   await expect(page.locator('#spaces')).toContainText('deuxième salle')
 })
+
+for (const path of ['/fr', '/fr/musique']) {
+  test(`Photo de la cabine sur ${path}`, async ({ page }) => {
+    await page.goto(path)
+    const spaces = page.locator('#spaces')
+    await spaces.getByRole('button', { name: /Cabine/ }).click()
+    const photo = spaces.getByRole('img', { name: /micro/ })
+    await expect(photo).toHaveAttribute('src', '/images/micro.webp')
+    await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  })
+}
 
 test('Inventaire filtré par catégorie et recherche vide', async ({ page }) => {
   await page.goto('/fr/musique')
@@ -130,6 +142,7 @@ for (const [locale, paths] of Object.entries({
     '/voix-off-postproduction',
     '/formations',
     '/contact',
+    '/instagram',
   ],
   en: [
     '',
@@ -137,9 +150,10 @@ for (const [locale, paths] of Object.entries({
     '/voice-over-post-production',
     '/training',
     '/contact',
+    '/instagram',
   ],
 })) {
-  test(`Les cinq pages sur petit écran en ${locale}`, async ({ page }) => {
+  test(`Les six pages sur petit écran en ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const errors: string[] = []

@@ -31,7 +31,7 @@
     <div><Brand /><p class='my-5'>{t('footer')}</p>
       <div class='flex gap-5'><a href='https://www.instagram.com/producsonstudio/'>Instagram ↗</a><a href='https://www.youtube.com/@MrProducson'>YouTube ↗</a></div>
     </div>
-    <div class='flex flex-col items-start'>{#each [0, 1, 2, 3, 4] as n (n)}<a href={resolve((href(n)) as Path)}>{t(`nav${n}`)}</a>{/each}</div>
+    <div class='flex flex-col items-start'>{#each [0, 1, 2, 3, 5, 4] as n (n)}<a href={resolve((href(n)) as Path)}>{t(`nav${n}`)}</a>{/each}</div>
     <address class='block not-italic wrap-anywhere'>4 rue des Libellules<br />31400 Toulouse, France<br />
       <a href='tel:+33534315682'>05 34 31 56 82</a><br />
       <a href={`mailto:${recipient}`}>{recipient}</a>

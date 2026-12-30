@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test'
 
 test.use({ javaScriptEnabled: false })
 
-test('Le plan du site répertorie les dix pages canoniques', async ({ request, baseURL }) => {
+test('Le plan du site répertorie les douze pages canoniques', async ({ request, baseURL }) => {
   const robots = await request.get('/robots.txt')
   expect(await robots.text()).toContain('Sitemap: https://www.studioproducson.com/sitemap.xml')
   const sitemap = await request.get('/sitemap.xml', { maxRedirects: 0 })
   expect(sitemap.status()).toBe(200)
   expect(sitemap.headers()['content-type']).toContain('application/xml')
   const urls = Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])
-  expect(new Set(urls).size).toBe(10)
+  expect(new Set(urls).size).toBe(12)
   for (const url of urls) {
     expect(url).toMatch(/^https?:\/\/[^/]+\/(?:fr|en)(?:\/|$)/)
     expect(new URL(url).origin).toBe(baseURL)
