@@ -31,7 +31,7 @@ test('Photos et navigation mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/fr')
   await page.getByRole('button', { name: 'Photo suivante' }).click()
-  await expect(page.locator('main img[fetchpriority=high]')).toHaveAttribute('src', '/images/console.webp')
+  await expect(page.locator('main img[fetchpriority=high]')).toHaveAttribute('src', '/images/live.webp')
   await page.getByRole('button', { name: 'Menu' }).click()
   await page.locator('nav').getByText('Musique').click()
   await expect(page).toHaveURL('/fr/musique')
@@ -51,9 +51,9 @@ test('La bannière couvre sa section et les flèches bouclent', async ({ page })
     expect(await photo.boundingBox()).toEqual(await page.locator('main section').first().boundingBox())
   }
   await page.getByRole('button', { name: 'Photo précédente' }).click()
-  await expect(photo).toHaveAttribute('src', '/images/regie.webp')
+  await expect(photo).toHaveAttribute('src', '/images/sign.webp')
   await page.getByRole('button', { name: 'Photo suivante' }).click()
-  await expect(photo).toHaveAttribute('src', '/images/micro.webp')
+  await expect(photo).toHaveAttribute('src', '/images/cyril-chateau.webp')
 })
 
 test('Le menu mobile se ferme avec Échap et rend le focus', async ({ page }) => {
@@ -194,14 +194,14 @@ test('Le diaporama avance automatiquement et respecte la pause et la réduction 
   const photo = page.locator('main img[fetchpriority=high]')
   await page.getByRole('button', { name: 'Suspendre le diaporama' }).click()
   await page.clock.fastForward(7000)
-  await expect(photo).toHaveAttribute('src', '/images/micro.webp')
+  await expect(photo).toHaveAttribute('src', '/images/cyril-chateau.webp')
   await page.getByRole('button', { name: 'Reprendre le diaporama' }).click()
   await page.clock.fastForward(6100)
-  await expect(photo).toHaveAttribute('src', '/images/console.webp')
+  await expect(photo).toHaveAttribute('src', '/images/live.webp')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.getByRole('button', { name: 'Suspendre le diaporama' })).toHaveCount(0)
   await page.clock.fastForward(7000)
-  await expect(photo).toHaveAttribute('src', '/images/console.webp')
+  await expect(photo).toHaveAttribute('src', '/images/live.webp')
 })
 
 test('Le diaporama charge les autres photos à la demande en mouvement réduit', async ({ page }) => {
@@ -209,19 +209,19 @@ test('Le diaporama charge les autres photos à la demande en mouvement réduit',
   const requests: string[] = []
   page.on('request', request => requests.push(new URL(request.url()).pathname))
   await page.goto('/fr')
-  await expect(page.locator('link[rel=preload][as=image]')).toHaveAttribute('href', '/images/micro.webp')
-  expect(requests.filter(path => path === '/images/micro.webp')).toHaveLength(1)
+  await expect(page.locator('link[rel=preload][as=image]')).toHaveAttribute('href', '/images/cyril-chateau.webp')
+  expect(requests.filter(path => path === '/images/cyril-chateau.webp')).toHaveLength(1)
   expect(requests).not.toContain('/images/session.webp')
   expect(requests.some(path => path.endsWith('.mp3'))).toBe(false)
   await page.getByRole('button', { name: 'Photo précédente' }).click()
   await page.locator('main img[fetchpriority=high]').evaluate(img => (img as HTMLImageElement).decode())
-  expect(requests).toContain('/images/regie.webp')
+  expect(requests).toContain('/images/sign.webp')
 })
 
 test('Le bandeau et les studios affichent un squelette pendant le téléchargement', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const pending = Promise.withResolvers<void>()
-  await page.route(/\/(?:micro|studioA(?:-\d+)?)\.webp$/, async (route) => {
+  await page.route(/\/(?:cyril-chateau|studioA(?:-\d+)?)\.webp$/, async (route) => {
     await pending.promise
     await route.continue()
   })
@@ -243,3 +243,39 @@ test('Le bandeau et les studios affichent un squelette pendant le téléchargeme
     await expect(image).not.toHaveClass(/skeleton/)
   }
 })
+
+for (const [path, count, first, last] of [
+  [
+    '/fr/musique',
+    13,
+    'cyril-chateau',
+    'lounge',
+  ],
+  [
+    '/fr/voix-off-postproduction',
+    7,
+    'mix',
+    'logoWall',
+  ],
+  [
+    '/fr/formations',
+    14,
+    'cours',
+    'logoWall',
+  ],
+] as const) {
+  test(`Le bandeau de ${path} boucle sur ses propres photos`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(path)
+    const hero = page.locator('main .hero')
+    const photo = hero.locator('img[fetchpriority=high]')
+    await expect(hero.locator('progress')).toHaveAttribute('max', String(count))
+    await expect(photo).toHaveAttribute('src', `/images/${first}.webp`)
+    await hero.getByRole('button', { name: 'Photo précédente' }).click()
+    await expect(photo).toHaveAttribute('src', `/images/${last}.webp`)
+    await photo.evaluate(img => (img as HTMLImageElement).decode())
+    await hero.getByRole('button', { name: 'Photo suivante' }).click()
+    await expect(photo).toHaveAttribute('src', `/images/${first}.webp`)
+  })
+}
